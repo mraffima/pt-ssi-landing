@@ -1,0 +1,590 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+<div
+  class={`relative w-full h-[320px] sm:h-[400px] lg:h-[550px] ${className}`}
+  id="hero-ecosystem-3d"
+  role="img"
+  aria-label="Visualisasi 3D ekosistem modular PT SSI: enam modul layanan terhubung ke satu inti"
+>
+  <canvas id="hero-canvas" class="w-full h-full block" aria-hidden="true"></canvas>
+  <div class="absolute inset-0 pointer-events-none" id="hero-labels"></div>
+  <div class="absolute bottom-4 left-4 right-4 flex flex-wrap justify-center gap-2 pointer-events-auto" id="hero-legend" aria-label="Legenda modul"></div>
+</div>
+
+<script is:inline>
+  (() => {
+  // Load Three.js from CDN to avoid build issues
+  async function loadThreeJS() {
+    if (window.THREE) return window.THREE;
+    // three.module.js is an ES module; it never sets window.THREE on its own,
+    // so import it and cache the module namespace.
+    const mod = await import('https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js');
+    window.THREE = mod;
+    return mod;
+  }
+
+  // Check WebGL availability
+  function checkWebGL() {
+    const canvas = document.createElement('canvas');
+    const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
+    return !!gl;
+  }
+
+  // Fallback CSS animation
+  function showFallback() {
+    const container = document.getElementById('hero-ecosystem-3d');
+    if (!container) return;
+
+    container.innerHTML = `
+      <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-ssi-teal/20 via-transparent to-ssi-light-cyan/20 relative overflow-hidden">
+        <!-- Core -->
+        <div class="absolute w-20 h-20 lg:w-28 lg:h-28 rounded-full bg-ssi-teal flex items-center justify-center shadow-2xl shadow-ssi-teal/40 z-10 animate-pulse">
+          <svg class="w-10 h-10 lg:w-12 lg:h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+          </svg>
+        </div>
+
+        <!-- Orbiting modules -->
+        <div class="absolute inset-0 animate-spin-slow" style="animation-duration: 30s;">
+          ${[
+            { name: 'Payment', angle: 0, color: 'bg-ssi-teal', icon: 'M2 4h20v16H2zM2 10h20M6 14h12' },
+            { name: 'PPOB', angle: 60, color: 'bg-ssi-light-cyan', icon: 'M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4' },
+            { name: 'AI', angle: 120, color: 'bg-ssi-teal', icon: 'M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.734-.988-2.386l-.548-.547z' },
+            { name: 'LLM', angle: 180, color: 'bg-ssi-light-cyan', icon: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z' },
+            { name: 'Commerce', angle: 240, color: 'bg-ssi-teal', icon: 'M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0' },
+            { name: 'API', angle: 300, color: 'bg-ssi-light-cyan', icon: 'M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71' },
+          ].map((mod, i) => `
+            <div class="absolute w-12 h-12 lg:w-16 lg:h-16 rounded-2xl ${mod.color} flex items-center justify-center shadow-xl shadow-ssi-teal/30 animate-float" style="animation-delay: ${i * 0.5}s; transform-origin: center center;">
+              <svg class="w-6 h-6 lg:w-7 lg:h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="${mod.icon}" />
+              </svg>
+            </div>
+          `).join('')}
+        </div>
+
+        <!-- Connection lines (CSS) -->
+        <div class="absolute inset-0" style="background-image:
+          radial-gradient(ellipse at center, transparent 40%, rgba(25,125,139,0.05) 100%);
+          animation: pulse 4s ease-in-out infinite;"></div>
+
+        <!-- Legend -->
+        <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex flex-wrap justify-center gap-2 lg:gap-4">
+          ${[
+            { name: 'Payment', color: 'bg-ssi-teal' },
+            { name: 'PPOB', color: 'bg-ssi-light-cyan' },
+            { name: 'AI', color: 'bg-ssi-teal' },
+            { name: 'LLM', color: 'bg-ssi-light-cyan' },
+            { name: 'Commerce', color: 'bg-ssi-teal' },
+            { name: 'API', color: 'bg-ssi-light-cyan' },
+          ].map(mod => `
+            <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 border border-ssi-border text-xs font-medium text-ssi-dark-navy">
+              <span class="w-2.5 h-2.5 rounded-full ${mod.color}"></span>
+              ${mod.name}
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  async function initHero3D() {
+    const canvas = document.getElementById('hero-canvas');
+    const labelsContainer = document.getElementById('hero-labels');
+    const legendContainer = document.getElementById('hero-legend');
+
+    if (!canvas) return;
+
+    // Check WebGL
+    if (!checkWebGL()) {
+      showFallback();
+      return;
+    }
+
+    try {
+      const THREE = await loadThreeJS();
+
+      // Scene setup
+      const scene = new THREE.Scene();
+      const container = canvas.parentElement;
+      const width = container.clientWidth;
+      const height = container.clientHeight;
+
+      const renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: true,
+        alpha: true,
+        powerPreference: 'high-performance'
+      });
+      renderer.setSize(width, height);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setClearColor(0x000000, 0);
+
+      // Camera - isometric view
+      const aspect = width / height;
+      const frustumSize = 12;
+      const camera = new THREE.OrthographicCamera(
+        frustumSize * aspect / -2,
+        frustumSize * aspect / 2,
+        frustumSize / 2,
+        frustumSize / -2,
+        0.1,
+        100
+      );
+      camera.position.set(10, 10, 10);
+      camera.lookAt(0, 0, 0);
+
+      // Lighting
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+      scene.add(ambientLight);
+
+      const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+      directionalLight.position.set(10, 20, 10);
+      scene.add(directionalLight);
+
+      const pointLight1 = new THREE.PointLight(0x97D7FF, 1.5, 30);
+      pointLight1.position.set(0, 5, 0);
+      scene.add(pointLight1);
+
+      const pointLight2 = new THREE.PointLight(0xFFEFC4, 1, 30);
+      pointLight2.position.set(0, -5, 0);
+      scene.add(pointLight2);
+
+      // Module data — mandatory palette: Dark Navy #0A1D2A, Teal #197D8B, Light Cyan #B9E5E8, Light Gray #EEEEEE, White #FFFFFF
+      const modules = [
+        { id: 'payment', name: 'Payment', position: new THREE.Vector3(5, 2, 0), color: 0x197D8B, glowColor: 0xB9E5E8, icon: 'credit-card' },
+        { id: 'ppob', name: 'PPOB', position: new THREE.Vector3(3, 5, 3), color: 0xB9E5E8, glowColor: 0x197D8B, icon: 'smartphone' },
+        { id: 'ai', name: 'AI', position: new THREE.Vector3(-2, 5, 4), color: 0x197D8B, glowColor: 0xB9E5E8, icon: 'bar-chart' },
+        { id: 'llm', name: 'LLM', position: new THREE.Vector3(-5, 2, 0), color: 0xB9E5E8, glowColor: 0x197D8B, icon: 'bot' },
+        { id: 'commerce', name: 'Commerce', position: new THREE.Vector3(-3, -5, -3), color: 0x197D8B, glowColor: 0xB9E5E8, icon: 'shopping-bag' },
+        { id: 'api', name: 'API', position: new THREE.Vector3(2, -5, -4), color: 0xB9E5E8, glowColor: 0x197D8B, icon: 'code' },
+      ];
+
+      // Create core
+      const coreGeometry = new THREE.SphereGeometry(1.8, 64, 64);
+      const coreMaterial = new THREE.MeshPhysicalMaterial({
+        color: 0x0A1D2A,
+        metalness: 0.3,
+        roughness: 0.2,
+        clearcoat: 1,
+        clearcoatRoughness: 0.1,
+        transmission: 0.3,
+        thickness: 0.5,
+        ior: 1.5,
+      });
+      const core = new THREE.Mesh(coreGeometry, coreMaterial);
+      scene.add(core);
+
+      // Core glow
+      const coreGlowGeometry = new THREE.SphereGeometry(2.2, 32, 32);
+      const coreGlowMaterial = new THREE.MeshBasicMaterial({
+        color: 0xB9E5E8,
+        transparent: true,
+        opacity: 0.18,
+        side: THREE.BackSide,
+      });
+      const coreGlow = new THREE.Mesh(coreGlowGeometry, coreGlowMaterial);
+      scene.add(coreGlow);
+
+      // Core particles
+      const particleCount = 500;
+      const particleGeometry = new THREE.BufferGeometry();
+      const particlePositions = new Float32Array(particleCount * 3);
+      const particleSizes = new Float32Array(particleCount);
+      const particleColors = new Float32Array(particleCount * 3);
+
+      for (let i = 0; i < particleCount; i++) {
+        const radius = 2 + Math.random() * 3;
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos(2 * Math.random() - 1);
+
+        particlePositions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
+        particlePositions[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
+        particlePositions[i * 3 + 2] = radius * Math.cos(phi);
+
+        particleSizes[i] = Math.random() * 2 + 0.5;
+
+        const colorChoice = Math.random();
+        if (colorChoice < 0.5) {
+          particleColors[i * 3] = 185 / 255;
+          particleColors[i * 3 + 1] = 229 / 255;
+          particleColors[i * 3 + 2] = 232 / 255;
+        } else if (colorChoice < 0.75) {
+          particleColors[i * 3] = 25 / 255;
+          particleColors[i * 3 + 1] = 125 / 255;
+          particleColors[i * 3 + 2] = 139 / 255;
+        } else {
+          particleColors[i * 3] = 10 / 255;
+          particleColors[i * 3 + 1] = 29 / 255;
+          particleColors[i * 3 + 2] = 42 / 255;
+        }
+      }
+
+      particleGeometry.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
+      particleGeometry.setAttribute('size', new THREE.BufferAttribute(particleSizes, 1));
+      particleGeometry.setAttribute('color', new THREE.BufferAttribute(particleColors, 3));
+
+      const particleMaterial = new THREE.PointsMaterial({
+        size: 0.08,
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.8,
+        blending: THREE.AdditiveBlending,
+        sizeAttenuation: true,
+      });
+
+      const particles = new THREE.Points(particleGeometry, particleMaterial);
+      scene.add(particles);
+
+      // Create modules
+      const moduleMeshes = [];
+      const moduleLabels = [];
+
+      modules.forEach((mod, index) => {
+        // Module geometry - octahedron for variety
+        const geometries = [
+          new THREE.OctahedronGeometry(1.2, 0),
+          new THREE.BoxGeometry(1.5, 1.5, 1.5, 2, 2, 2),
+          new THREE.TetrahedronGeometry(1.3, 0),
+          new THREE.DodecahedronGeometry(1.1, 0),
+          new THREE.IcosahedronGeometry(1.15, 0),
+          new THREE.CylinderGeometry(0.8, 0.8, 2, 8, 1),
+        ];
+
+        const geometry = geometries[index % geometries.length];
+        const material = new THREE.MeshPhysicalMaterial({
+          color: mod.color,
+          metalness: 0.4,
+          roughness: 0.3,
+          clearcoat: 0.8,
+          clearcoatRoughness: 0.2,
+          transmission: 0.1,
+          thickness: 0.3,
+        });
+
+        const mesh = new THREE.Mesh(geometry, material);
+        mesh.position.copy(mod.position);
+        mesh.userData = { module: mod, originalPosition: mod.position.clone() };
+        scene.add(mesh);
+        moduleMeshes.push(mesh);
+
+        // Module glow
+        const glowGeometry = new THREE.SphereGeometry(1.6, 16, 16);
+        const glowMaterial = new THREE.MeshBasicMaterial({
+          color: mod.glowColor,
+          transparent: true,
+          opacity: 0.1,
+          side: THREE.BackSide,
+        });
+        const glow = new THREE.Mesh(glowGeometry, glowMaterial);
+        glow.position.copy(mod.position);
+        scene.add(glow);
+        mesh.userData.glow = glow;
+
+        // Connection line
+        const lineGeometry = new THREE.BufferGeometry();
+        const linePositions = new Float32Array(2 * 3);
+        linePositions[0] = 0; linePositions[1] = 0; linePositions[2] = 0;
+        linePositions[3] = mod.position.x; linePositions[4] = mod.position.y; linePositions[5] = mod.position.z;
+        lineGeometry.setAttribute('position', new THREE.BufferAttribute(linePositions, 3));
+
+        const lineMaterial = new THREE.LineBasicMaterial({
+          color: mod.glowColor,
+          transparent: true,
+          opacity: 0.4,
+          linewidth: 2,
+        });
+
+        const line = new THREE.Line(lineGeometry, lineMaterial);
+        scene.add(line);
+        mesh.userData.line = line;
+
+        // Floating particles around module
+        const modParticleCount = 50;
+        const modParticleGeometry = new THREE.BufferGeometry();
+        const modParticlePositions = new Float32Array(modParticleCount * 3);
+        const modParticleSizes = new Float32Array(modParticleCount);
+
+        for (let i = 0; i < modParticleCount; i++) {
+          const radius = 1.5 + Math.random() * 1;
+          const theta = Math.random() * Math.PI * 2;
+          const phi = Math.acos(2 * Math.random() - 1);
+
+          modParticlePositions[i * 3] = mod.position.x + radius * Math.sin(phi) * Math.cos(theta);
+          modParticlePositions[i * 3 + 1] = mod.position.y + radius * Math.sin(phi) * Math.sin(theta);
+          modParticlePositions[i * 3 + 2] = mod.position.z + radius * Math.cos(phi);
+
+          modParticleSizes[i] = Math.random() * 1.5 + 0.3;
+        }
+
+        modParticleGeometry.setAttribute('position', new THREE.BufferAttribute(modParticlePositions, 3));
+        modParticleGeometry.setAttribute('size', new THREE.BufferAttribute(modParticleSizes, 1));
+
+        const modParticleMaterial = new THREE.PointsMaterial({
+          color: mod.glowColor,
+          size: 0.06,
+          transparent: true,
+          opacity: 0.6,
+          blending: THREE.AdditiveBlending,
+          sizeAttenuation: true,
+        });
+
+        const modParticles = new THREE.Points(modParticleGeometry, modParticleMaterial);
+        scene.add(modParticles);
+        mesh.userData.particles = modParticles;
+
+        // HTML Label
+        const label = document.createElement('div');
+        label.className = 'absolute px-3 py-1.5 rounded-lg bg-white/90 border border-ssi-border text-xs font-semibold text-ssi-dark-navy shadow-lg opacity-0 pointer-events-none transition-all duration-300 transform -translate-x-1/2 translate-y-full';
+        label.style.whiteSpace = 'nowrap';
+        label.innerHTML = `
+          <div class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full" style="background: #${mod.color.toString(16).padStart(6, '0')}"></span>
+            ${mod.name}
+          </div>
+        `;
+        labelsContainer.appendChild(label);
+        moduleLabels.push({ element: label, position: mod.position.clone() });
+      });
+
+      // Legend
+      modules.forEach(mod => {
+        const legendItem = document.createElement('button');
+        legendItem.className = 'legend-item flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 border border-ssi-border text-xs font-medium text-ssi-dark-navy hover:border-ssi-teal/60 hover:bg-ssi-teal/5 transition-all duration-fast';
+        legendItem.setAttribute('data-module', mod.id);
+        legendItem.innerHTML = `
+          <span class="w-2.5 h-2.5 rounded-full" style="background: #${mod.color.toString(16).padStart(6, '0')}"></span>
+          ${mod.name}
+        `;
+        legendContainer.appendChild(legendItem);
+
+        legendItem.addEventListener('click', () => {
+          const mesh = moduleMeshes.find(m => m.userData.module.id === mod.id);
+          if (mesh) {
+            highlightModule(mesh);
+          }
+        });
+      });
+
+      // Interaction state
+      let mouseX = 0;
+      let mouseY = 0;
+      let targetRotationX = 0;
+      let targetRotationY = 0;
+      let currentRotationX = 0;
+      let currentRotationY = 0;
+      let highlightedModule = null;
+      let highlightProgress = 0;
+
+      function highlightModule(mesh) {
+        highlightedModule = mesh;
+        highlightProgress = 0;
+      }
+
+      // Mouse move handler
+      container.addEventListener('mousemove', (e) => {
+        const rect = container.getBoundingClientRect();
+        mouseX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        mouseY = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+        targetRotationY = mouseX * 0.3;
+        targetRotationX = mouseY * 0.2;
+      });
+
+      container.addEventListener('mouseleave', () => {
+        targetRotationX = 0;
+        targetRotationY = 0;
+      });
+
+      // Touch support
+      container.addEventListener('touchmove', (e) => {
+        if (e.touches.length > 0) {
+          const rect = container.getBoundingClientRect();
+          mouseX = ((e.touches[0].clientX - rect.left) / rect.width) * 2 - 1;
+          mouseY = -((e.touches[0].clientY - rect.top) / rect.height) * 2 + 1;
+
+          targetRotationY = mouseX * 0.3;
+          targetRotationX = mouseY * 0.2;
+        }
+      }, { passive: true });
+
+      // Resize handler
+      function onResize() {
+        const width = container.clientWidth;
+        const height = container.clientHeight;
+
+        camera.left = frustumSize * aspect / -2;
+        camera.right = frustumSize * aspect / 2;
+        camera.top = frustumSize / 2;
+        camera.bottom = frustumSize / -2;
+        camera.updateProjectionMatrix();
+
+        renderer.setSize(width, height);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      }
+
+      window.addEventListener('resize', onResize);
+
+      // Animation loop
+      let time = 0;
+
+      function animate() {
+        requestAnimationFrame(animate);
+        time += 0.008;
+
+        // Auto rotation
+        const autoRotationSpeed = 0.0005;
+        core.rotation.y += autoRotationSpeed;
+        coreGlow.rotation.y -= autoRotationSpeed * 0.5;
+        particles.rotation.y += autoRotationSpeed * 0.3;
+
+        // Mouse parallax
+        currentRotationX += (targetRotationX - currentRotationX) * 0.05;
+        currentRotationY += (targetRotationY - currentRotationY) * 0.05;
+
+        scene.traverse(obj => {
+          if (obj !== camera && obj !== scene && !obj.userData.isLabel) {
+            obj.rotation.x = currentRotationX;
+            obj.rotation.y = currentRotationY;
+          }
+        });
+
+        // Animate modules
+        moduleMeshes.forEach((mesh, index) => {
+          const originalPos = mesh.userData.originalPosition;
+
+          // Floating animation
+          mesh.position.y = originalPos.y + Math.sin(time * 1.5 + index) * 0.3;
+          mesh.position.x = originalPos.x + Math.cos(time * 1.2 + index) * 0.2;
+          mesh.position.z = originalPos.z + Math.sin(time * 1.8 + index) * 0.2;
+
+          // Rotation
+          mesh.rotation.x += 0.005;
+          mesh.rotation.y += 0.008;
+
+          // Glow pulse
+          if (mesh.userData.glow) {
+            const pulse = 1 + Math.sin(time * 3 + index) * 0.1;
+            mesh.userData.glow.scale.setScalar(pulse);
+          }
+
+          // Line animation - flowing particles effect
+          if (mesh.userData.line) {
+            const linePositions = mesh.userData.line.geometry.attributes.position.array;
+            const flowOffset = (time * 2 + index) % 1;
+            linePositions[3] = mesh.position.x * flowOffset;
+            linePositions[4] = mesh.position.y * flowOffset;
+            linePositions[5] = mesh.position.z * flowOffset;
+            mesh.userData.line.geometry.attributes.position.needsUpdate = true;
+            mesh.userData.line.material.opacity = 0.3 + Math.sin(time * 4 + index) * 0.2;
+          }
+
+          // Module particles
+          if (mesh.userData.particles) {
+            mesh.userData.particles.rotation.y += 0.002;
+            const modParticlePositions = mesh.userData.particles.geometry.attributes.position.array;
+            for (let i = 0; i < modParticlePositions.length; i += 3) {
+              modParticlePositions[i + 1] += Math.sin(time * 2 + i) * 0.002;
+            }
+            mesh.userData.particles.geometry.attributes.position.needsUpdate = true;
+          }
+
+          // Highlight animation
+          if (highlightedModule === mesh) {
+            highlightProgress = Math.min(1, highlightProgress + 0.05);
+            mesh.scale.setScalar(1 + highlightProgress * 0.2);
+            if (mesh.userData.glow) {
+              mesh.userData.glow.material.opacity = 0.1 + highlightProgress * 0.3;
+            }
+          } else if (mesh.scale.x > 1) {
+            mesh.scale.x = mesh.scale.y = mesh.scale.z = THREE.MathUtils.lerp(mesh.scale.x, 1, 0.1);
+          }
+        });
+
+        // Core particles
+        const particlePositions = particles.geometry.attributes.position.array;
+        for (let i = 0; i < particleCount; i++) {
+          particlePositions[i * 3 + 1] += Math.sin(time + i * 0.1) * 0.002;
+        }
+        particles.geometry.attributes.position.needsUpdate = true;
+
+        // Core glow pulse
+        const corePulse = 1 + Math.sin(time * 2) * 0.05;
+        coreGlow.scale.setScalar(corePulse);
+
+        // Update HTML labels
+        moduleLabels.forEach(({ element }, index) => {
+          const mesh = moduleMeshes[index];
+          if (!mesh) return;
+
+          const vec = new THREE.Vector3();
+          vec.copy(mesh.position).project(camera);
+
+          const x = (vec.x * 0.5 + 0.5) * container.clientWidth;
+          const y = (-vec.y * 0.5 + 0.5) * container.clientHeight;
+
+          element.style.transform = `translate(-50%, calc(-100% - 12px)) translate(${x}px, ${y}px)`;
+
+          // Show label on hover or highlight
+          const isHighlighted = highlightedModule === mesh;
+          const distance = camera.position.distanceTo(mesh.position);
+
+          if (isHighlighted || distance < 15) {
+            element.style.opacity = '1';
+            element.style.pointerEvents = 'auto';
+          } else {
+            element.style.opacity = '0';
+            element.style.pointerEvents = 'none';
+          }
+        });
+
+        renderer.render(scene, camera);
+      }
+
+      animate();
+
+      // Cleanup on unload
+      window.addEventListener('beforeunload', () => {
+        renderer.dispose();
+        window.removeEventListener('resize', onResize);
+      });
+
+    } catch (error) {
+      console.warn('Three.js failed to load, showing fallback:', error);
+      showFallback();
+    }
+  }
+
+  // Initialize when DOM is ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initHero3D);
+  } else {
+    initHero3D();
+  }
+  })();
+</script>
+
+<style>
+  #hero-ecosystem-3d {
+    contain: layout style paint;
+  }
+
+  #hero-canvas {
+    display: block;
+  }
+
+  .legend-item:focus-visible {
+    outline: 2px solid #197D8B;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #hero-ecosystem-3d * {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>

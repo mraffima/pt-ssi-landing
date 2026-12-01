@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <defs>
+    <linearGradient id="erpGradient" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00B4A6"/>
+      <stop offset="100%" stop-color="#231F42"/>
+    </linearGradient>
+    <filter id="erpGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <!-- Background circle -->
+  <circle cx="100" cy="100" r="90" fill="url(#erpGradient)" opacity="0.12"/>
+  <circle cx="100" cy="100" r="85" stroke="url(#erpGradient)" stroke-width="2" fill="none" opacity="0.3"/>
+  <!-- Modular blocks -->
+  <g filter="url(#erpGlow)">
+    <!-- Central hub -->
+    <rect x="75" y="75" width="50" height="50" rx="8" fill="#00B4A6" opacity="0.9"/>
+    <rect x="83" y="83" width="34" height="34" rx="4" fill="#231F42"/>
+    <!-- Module 1 - top -->
+    <rect x="75" y="15" width="50" height="50" rx="8" fill="#00B4A6" opacity="0.7"/>
+    <path d="M90 35h20M90 50h20" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Module 2 - right -->
+    <rect x="135" y="75" width="50" height="50" rx="8" fill="#00B4A6" opacity="0.7"/>
+    <circle cx="160" cy="100" r="12" fill="none" stroke="white" stroke-width="2.5"/>
+    <path d="M160 88v24M148 100h24" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Module 3 - bottom -->
+    <rect x="75" y="135" width="50" height="50" rx="8" fill="#00B4A6" opacity="0.7"/>
+    <rect x="83" y="143" width="34" height="34" rx="4" fill="none" stroke="white" stroke-width="2.5"/>
+    <!-- Module 4 - left -->
+    <rect x="15" y="75" width="50" height="50" rx="8" fill="#00B4A6" opacity="0.7"/>
+    <path d="M30 90h40M40 80v20" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <!-- Connection lines -->
+  <g stroke="#00B4A6" stroke-width="3" opacity="0.5">
+    <path d="M100 75V65"/>
+    <path d="M125 100H135"/>
+    <path d="M100 125V135"/>
+    <path d="M75 100H65"/>
+  </g>
+  <!-- Data flow particles -->
+  <g fill="#00B4A6" opacity="0.8">
+    <circle cx="100" cy="55" r="3"/>
+    <circle cx="145" cy="100" r="3"/>
+    <circle cx="100" cy="145" r="3"/>
+    <circle cx="55" cy="100" r="3"/>
+  </g>
+</svg>

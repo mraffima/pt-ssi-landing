@@ -1,0 +1,115 @@
+---
+interface Props {
+  service: {
+    id: string;
+    title: string;
+    shortDesc: string;
+    badge: string;
+    category: string;
+    icon: string;
+    features: string[];
+  };
+  index: number;
+  selected?: boolean;
+}
+const { service, index, selected = false } = Astro.props;
+
+const categoryLabels: Record<string, string> = {
+  'payment-finance': 'Pembayaran & Keuangan',
+  'ai-intelligence': 'AI & Kecerdasan',
+  'commerce-digital': 'Komersial & Digital',
+  'integration-platform': 'Integrasi & Platform',
+  'ai-automation': 'AI & Otomasi',
+  'operations-erp': 'Operasional & ERP',
+  'infrastructure-iot': 'Infrastruktur & IoT',
+};
+---
+<article
+  class="card group relative overflow-hidden animate-on-scroll p-6 sm:p-7 h-full flex flex-col"
+  data-service-id={service.id}
+  style={`--stagger-delay: ${index * 60}ms;`}
+  role="listitem"
+>
+  <!-- Category Badge -->
+  <div class="mb-4 animate-on-scroll stagger-1">
+    <span class="badge-secondary">
+      {categoryLabels[service.category]}
+    </span>
+  </div>
+
+  <!-- Icon -->
+  <div class="mb-5 animate-on-scroll stagger-2">
+    <div class="w-14 h-14 rounded-2xl bg-ssi-teal flex items-center justify-center shadow-lg shadow-ssi-teal/30 group-hover:shadow-xl group-hover:shadow-ssi-light-cyan/30 transition-shadow duration-500">
+      <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" data-icon={service.icon} aria-hidden="true">
+        <!-- Icons will be injected via JS -->
+      </svg>
+    </div>
+  </div>
+
+  <!-- Title & Badge -->
+  <div class="mb-3 animate-on-scroll stagger-3">
+    <h3 class="fluid-xl font-heading font-bold text-ssi-dark-navy group-hover:text-ssi-teal transition-colors duration-fast">{service.title}</h3>
+    <span class="badge-secondary mt-2 inline-block">{service.badge}</span>
+  </div>
+
+  <!-- Description -->
+  <p class="text-ssi-text-secondary mb-6 animate-on-scroll stagger-4 line-clamp-3">{service.shortDesc}</p>
+
+  <!-- Features Preview -->
+  <div class="mb-6 animate-on-scroll stagger-5">
+    <ul class="space-y-2" role="list" aria-label="Fitur utama">
+      {service.features.slice(0, 3).map(feature => (
+        <li class="flex items-start gap-2.5 text-sm text-ssi-text-secondary">
+          <svg class="w-4 h-4 text-ssi-teal flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+          </svg>
+          <span>{feature}</span>
+        </li>
+      ))}
+      {service.features.length > 3 && (
+        <li class="flex items-center gap-2.5 text-sm text-ssi-teal font-medium">
+          <span>+{service.features.length - 3} fitur lainnya</span>
+        </li>
+      )}
+    </ul>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="flex items-center gap-3 animate-on-scroll stagger-6 pt-4 mt-auto border-t border-ssi-border/50">
+    <button
+      class="btn-primary flex-1 text-center"
+      data-action="select"
+      aria-label={`Pilih modul ${service.title}`}
+    >
+      {selected ? '✓ Terpilih' : 'Pilih Modul Ini'}
+    </button>
+    <button
+      class="btn-ghost px-4 py-2.5"
+      data-action="detail"
+      aria-label={`Lihat detail ${service.title}`}
+    >
+      Detail
+    </button>
+  </div>
+</article>
+
+<style>
+  .card[data-service-id] {
+    contain: layout style;
+    will-change: transform;
+    transition: transform 0.2s ease-out, box-shadow 0.2s ease-out, border-color 0.2s ease-out;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .card[data-service-id]:hover {
+      transform: translateY(-4px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card[data-service-id] {
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+</style>

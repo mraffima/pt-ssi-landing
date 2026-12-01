@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <defs>
+    <linearGradient id="waGradient" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6A9C89"/>
+      <stop offset="100%" stop-color="#00B4A6"/>
+    </linearGradient>
+    <filter id="waGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <!-- Background circle -->
+  <circle cx="100" cy="100" r="90" fill="url(#waGradient)" opacity="0.12"/>
+  <circle cx="100" cy="100" r="85" stroke="url(#waGradient)" stroke-width="2" fill="none" opacity="0.3"/>
+  <!-- WhatsApp message bubble with AI brain -->
+  <g filter="url(#waGlow)">
+    <!-- Main chat bubble -->
+    <path d="M35 50h110a16 16 0 0116 16v60a16 16 0 01-16 16H55l-20 20v-20H35a16 16 0 01-16-16V66a16 16 0 0116-16z" fill="#6A9C89" opacity="0.9"/>
+    <!-- AI indicator in bubble -->
+    <ellipse cx="100" cy="85" rx="28" ry="18" fill="#231F42" opacity="0.3"/>
+    <path d="M82 80c0-7 5-12 12-12s12 5 12 12c0 5-3 9-8 10-5 1-9 5-9 10 0 3 2 6 5 6 3 0 5-3 5-6 0-5-4-9-9-10-5-1-8-5-8-10z" fill="#00B4A6"/>
+    <circle cx="88" cy="78" r="2.5" fill="white"/>
+    <circle cx="112" cy="78" r="2.5" fill="white"/>
+    <!-- Reply bubble -->
+    <path d="M55 125h70a12 12 0 0112 12v20a12 12 0 01-12 12H67l-12 12v-12H55a12 12 0 01-12-12v-20a12 12 0 0112-12z" fill="#231F42" opacity="0.8"/>
+    <path d="M65 140h30M65 155h20" stroke="white" stroke-width="2" stroke-linecap="round"/>
+    <!-- Status indicators -->
+    <circle cx="165" cy="40" r="8" fill="#00B4A6"/>
+    <path d="M160 38l4 4 8-8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="30" cy="165" r="6" fill="#6A9C89" opacity="0.7"/>
+    <path d="M27 163l3 3 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Floating AI particles -->
+  <g fill="#00B4A6" opacity="0.7">
+    <circle cx="20" cy="30" r="2.5"/>
+    <circle cx="180" cy="25" r="2"/>
+    <circle cx="190" cy="90" r="2.5"/>
+    <circle cx="170" cy="165" r="2"/>
+    <circle cx="30" cy="170" r="2.5"/>
+    <circle cx="15" cy="100" r="2"/>
+    <circle cx="90" cy="15" r="2"/>
+    <circle cx="110" cy="15" r="2.5"/>
+  </g>
+</svg>

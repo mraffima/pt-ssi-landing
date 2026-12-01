@@ -1,0 +1,27 @@
+{
+  "name": "PT Sugih Sadaya International",
+  "short_name": "PT SSI",
+  "description": "Modular Enterprise Solutions: AI Data Analysis, ERP, WhatsApp AI Bot, HRIS, AI-Integrated IoT, Custom Microservices",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8F9FA",
+  "theme_color": "#231F42",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "32x32",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/apple-touch-icon.svg",
+      "sizes": "180x180",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["business", "technology", "productivity"],
+  "screenshots": [],
+  "prefer_related_applications": false
+}

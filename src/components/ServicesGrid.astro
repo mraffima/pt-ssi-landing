@@ -1,0 +1,420 @@
+---
+import ServiceCard3D from './ServiceCard3D.astro';
+import { services, categories } from '../data/services.ts';
+---
+<section id="services" class="section bg-ssi-light-gray" aria-labelledby="services-title">
+  <div class="container-main">
+    <!-- Header -->
+    <div class="text-center max-w-3xl mx-auto mb-12 animate-on-scroll stagger-1">
+      <span class="badge-primary">Layanan</span>
+      <h2 id="services-title" class="section-title mt-4">
+        Pilih modul <span class="text-ssi-teal">yang Anda butuh.</span>
+      </h2>
+      <p class="section-subtitle">
+        Enam layanan, satu integrasi. Klik Pilih Modul untuk memasukkannya ke formulir konsultasi.
+      </p>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="flex flex-nowrap sm:flex-wrap justify-start sm:justify-center gap-2 sm:gap-3 mb-8 sm:mb-12 overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 animate-on-scroll stagger-2" role="tablist" aria-label="Kategori layanan">
+      {categories.map((cat, index) => (
+        <button
+          role="tab"
+          aria-selected={index === 0}
+          aria-controls={`panel-${cat.id}`}
+          id={`tab-${cat.id}`}
+          class={`tab-btn shrink-0 whitespace-nowrap px-5 py-2.5 rounded-full text-sm font-semibold border transition-all duration-fast
+                 ${index === 0 
+                   ? 'bg-ssi-teal text-white border-ssi-teal shadow-lg shadow-ssi-teal/25' 
+                   : 'text-ssi-text-muted bg-white border-ssi-border hover:border-ssi-teal/60 hover:text-ssi-teal hover:bg-ssi-teal/10'}`}
+          data-category={cat.id}
+        >
+          {cat.label}
+          <span class="ml-2 px-2 py-0.5 text-xs rounded-full bg-ssi-border/60 text-ssi-teal">{cat.count}</span>
+        </button>
+      ))}
+    </div>
+
+    <!-- Services Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" role="tabpanel" id="panel-all">
+      {services.map((service, index) => (
+        <ServiceCard3D
+          service={service}
+          index={index}
+        />
+      ))}
+    </div>
+
+    <!-- Category Panels (Hidden by default, shown via JS) -->
+    {categories.filter(c => c.id !== 'all').map(cat => (
+      <div class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" role="tabpanel" id={`panel-${cat.id}`} aria-labelledby={`tab-${cat.id}`}>
+        {services.filter(s => s.category === cat.id).map((service, index) => (
+          <ServiceCard3D
+            service={service}
+            index={index}
+          />
+        ))}
+      </div>
+    ))}
+
+    <!-- View All Button -->
+    <div class="text-center mt-12 animate-on-scroll stagger-3">
+      <button id="view-all-services" class="btn-ghost text-base">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182L12 6m0 0l-3 3m3-3l3 3" />
+        </svg>
+        Tampilkan Semua Modul
+      </button>
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ services }}>
+  (() => {
+  // Tab functionality
+  const tabs = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('[role="tabpanel"]');
+  const viewAllBtn = document.getElementById('view-all-services');
+  let allVisible = false;
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const category = tab.getAttribute('data-category');
+
+      // Update tabs
+      tabs.forEach(t => {
+        t.setAttribute('aria-selected', 'false');
+        t.classList.remove('bg-ssi-teal', 'text-white', 'border-ssi-teal', 'shadow-lg', 'shadow-ssi-teal/25');
+        t.classList.add('text-ssi-text-muted', 'bg-white', 'border-ssi-border');
+      });
+      tab.setAttribute('aria-selected', 'true');
+      tab.classList.add('bg-ssi-teal', 'text-white', 'border-ssi-teal', 'shadow-lg', 'shadow-ssi-teal/25');
+      tab.classList.remove('text-ssi-text-muted', 'bg-white', 'border-ssi-border');
+
+      // Update panels
+      panels.forEach(panel => {
+        panel.classList.add('hidden');
+      });
+      const activePanel = document.getElementById(`panel-${category}`);
+      if (activePanel) {
+        activePanel.classList.remove('hidden');
+        // Re-trigger scroll animations
+        activePanel.querySelectorAll('.animate-on-scroll').forEach((el, i) => {
+          el.style.transitionDelay = `${i * 60}ms`;
+          el.classList.remove('visible');
+          // Force reflow
+          void el.offsetWidth;
+          el.classList.add('visible');
+        });
+      }
+
+      allVisible = false;
+      viewAllBtn.innerHTML = `
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182L12 6m0 0l-3 3m3-3l3 3" />
+        </svg>
+        Tampilkan Semua Modul
+      `;
+    });
+  });
+
+  // View All toggle
+  viewAllBtn.addEventListener('click', () => {
+    allVisible = !allVisible;
+
+    if (allVisible) {
+      panels.forEach(panel => panel.classList.remove('hidden'));
+      tabs.forEach(t => {
+        t.setAttribute('aria-selected', 'false');
+        t.classList.remove('bg-ssi-teal', 'text-white', 'border-ssi-teal', 'shadow-lg', 'shadow-ssi-teal/25');
+        t.classList.add('text-ssi-text-muted', 'bg-white', 'border-ssi-border');
+      });
+      viewAllBtn.innerHTML = `
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-12m-3 2.818l.879-.659c1.171-.879 3.07-.879 4.242 0 1.172.879 1.172 2.303 0 3.182L12 18m0 0l3-3m-3 3l-3-3" />
+        </svg>
+        Sembunyikan Filter
+      `;
+    } else {
+      // Show only 'all' panel
+      panels.forEach(panel => {
+        if (panel.id === 'panel-all') {
+          panel.classList.remove('hidden');
+        } else {
+          panel.classList.add('hidden');
+        }
+      });
+      // Reset tabs
+      const allTab = document.getElementById('tab-all');
+      if (allTab) {
+        allTab.setAttribute('aria-selected', 'true');
+        allTab.classList.add('bg-ssi-teal', 'text-white', 'border-ssi-teal', 'shadow-lg', 'shadow-ssi-teal/25');
+        allTab.classList.remove('text-ssi-text-muted', 'bg-white', 'border-ssi-border');
+      }
+      viewAllBtn.innerHTML = `
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182L12 6m0 0l-3 3m3-3l3 3" />
+        </svg>
+        Tampilkan Semua Modul
+      `;
+    }
+  });
+
+  // Handle service selection from cards
+  window.addEventListener('service-select', (e) => {
+    const { serviceId, button } = e.detail;
+    const service = services.find(s => s.id === serviceId);
+    if (service) {
+      // Update checkbox in contact form
+      const checkbox = document.querySelector(`#contact input[name="services"][value="${serviceId}"]`);
+      if (checkbox) {
+        checkbox.checked = true;
+        checkbox.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+
+      // Visual feedback on card
+      const card = button.closest('[data-service-id]');
+      if (card) {
+        card.classList.add('ring-2', 'ring-ssi-steel/50', 'shadow-card-hover', 'shadow-ssi-steel/20');
+        button.textContent = '✓ Terpilih';
+        button.disabled = true;
+      }
+
+      // Scroll to contact form
+      const contactSection = document.getElementById('contact');
+      if (contactSection) {
+        const navHeight = document.querySelector('nav')?.offsetHeight || 80;
+        const targetPosition = contactSection.getBoundingClientRect().top + window.pageYOffset - navHeight;
+        window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+
+        // Highlight the checkbox
+        setTimeout(() => {
+          checkbox?.parentElement?.classList.add('ring-2', 'ring-ssi-steel', 'animate-pulse');
+          setTimeout(() => checkbox?.parentElement?.classList.remove('ring-2', 'ring-ssi-steel', 'animate-pulse'), 2000);
+        }, 500);
+      }
+
+      if (window.showToast) {
+        window.showToast(`${service.title} ditambahkan ke formulir konsultasi`, 'success');
+      }
+    }
+  });
+
+  // Service detail modal
+  window.addEventListener('service-detail', (e) => {
+    const { serviceId } = e.detail;
+    const service = services.find(s => s.id === serviceId);
+    if (service) openDetailModal(service);
+  });
+
+  function openDetailModal(service) {
+    // Remove existing modal
+    const existing = document.getElementById('service-detail-modal');
+    if (existing) existing.remove();
+
+    const badgeColors = {
+      cream: 'bg-ssi-light-cyan text-ssi-dark-navy border-ssi-teal/40',
+      steel: 'bg-ssi-teal/10 text-ssi-dark-navy border-ssi-teal/30',
+      ocean: 'bg-ssi-teal/10 text-ssi-dark-navy border-ssi-teal/20',
+      sky: 'bg-ssi-light-cyan/60 text-ssi-dark-navy border-ssi-teal/40'
+    };
+
+    const modal = document.createElement('div');
+    modal.id = 'service-detail-modal';
+    modal.className = 'fixed inset-0 z-50 flex items-center justify-center p-4 bg-ssi-dark-navy/80 backdrop-blur-sm animate-fade-in';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'modal-title');
+    modal.innerHTML = `
+      <div class="card max-w-2xl w-full max-h-[90vh] overflow-y-auto animate-scale-in">
+        <div class="p-6 lg:p-8">
+          <div class="flex justify-center mb-2">
+            <img src="${service.illustration}" alt="Ilustrasi ${service.title}" width="160" height="160" class="w-32 h-32 lg:w-40 lg:h-40" loading="lazy" decoding="async" />
+          </div>
+          <div class="flex items-start justify-between mb-6">
+            <div>
+              <span class="badge ${badgeColors[service.badgeColor] || 'badge-secondary'} mb-3 inline-block">${service.badge}</span>
+              <h3 id="modal-title" class="fluid-2xl font-heading font-bold text-ssi-dark-navy">${service.title}</h3>
+            </div>
+            <button id="close-modal" class="p-2 rounded-lg text-ssi-text-muted hover:text-ssi-teal hover:bg-ssi-teal/10 transition-colors duration-fast" aria-label="Tutup detail">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <p class="text-ssi-text-secondary mb-6 leading-relaxed">${service.longDesc}</p>
+
+          <!-- Features -->
+          <div class="mb-6">
+            <h4 class="font-semibold text-ssi-dark-navy mb-3">Fitur Utama</h4>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2" role="list">
+              ${service.features.map(f => `
+                <li class="flex items-center gap-2 text-sm text-ssi-text-secondary">
+                  <svg class="w-4 h-4 text-ssi-teal flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                  </svg>
+                  ${f}
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+
+          <!-- Case Study -->
+          <div class="mb-6 p-4 rounded-xl bg-ssi-light-gray border border-ssi-border/50">
+            <h4 class="font-semibold text-ssi-dark-navy mb-3 flex items-center gap-2">
+              <svg class="w-5 h-5 text-ssi-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.734-.988-2.386l-.548-.547z" />
+              </svg>
+              Studi Kasus: ${service.caseStudy.client}
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+              <div>
+                <p class="text-ssi-text-muted">Tantangan</p>
+                <p class="text-ssi-dark-navy font-medium mt-1">${service.caseStudy.challenge}</p>
+              </div>
+              <div>
+                <p class="text-ssi-text-muted">Solusi</p>
+                <p class="text-ssi-dark-navy font-medium mt-1">${service.caseStudy.solution}</p>
+              </div>
+              <div>
+                <p class="text-ssi-text-muted">Hasil</p>
+                <p class="text-ssi-dark-navy font-medium mt-1">${service.caseStudy.result}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action -->
+          <div class="flex gap-3">
+            <button class="btn-primary flex-1" data-select-modal="${service.id}">
+              Pilih Modul Ini
+            </button>
+            <button class="btn-secondary flex-1" id="close-modal-btn">
+              Tutup
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    document.body.appendChild(modal);
+
+    // Focus management
+    const closeBtn = modal.querySelector('#close-modal');
+    const closeBtn2 = modal.querySelector('#close-modal-btn');
+    const selectBtn = modal.querySelector('[data-select-modal]');
+    const focusableElements = modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+    const firstFocusable = focusableElements[0];
+    const lastFocusable = focusableElements[focusableElements.length - 1];
+
+    firstFocusable?.focus();
+
+    function closeModal() {
+      modal.style.opacity = '0';
+      setTimeout(() => modal.remove(), 200);
+    }
+
+    function trapFocus(e) {
+      if (e.key !== 'Tab') return;
+      if (e.shiftKey) {
+        if (document.activeElement === firstFocusable) {
+          e.preventDefault();
+          lastFocusable?.focus();
+        }
+      } else {
+        if (document.activeElement === lastFocusable) {
+          e.preventDefault();
+          firstFocusable?.focus();
+        }
+      }
+    }
+
+    modal.addEventListener('keydown', trapFocus);
+    closeBtn?.addEventListener('click', closeModal);
+    closeBtn2?.addEventListener('click', closeModal);
+    selectBtn?.addEventListener('click', () => {
+      window.dispatchEvent(new CustomEvent('service-select', {
+        detail: { serviceId: service.id, button: selectBtn }
+      }));
+      closeModal();
+    });
+
+    // Close on backdrop click
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    // Close on Escape
+    const escHandler = (e) => {
+      if (e.key === 'Escape') {
+        closeModal();
+        document.removeEventListener('keydown', escHandler);
+      }
+    };
+    document.addEventListener('keydown', escHandler);
+  }
+
+  // Service card icons and actions (rendered once for all cards)
+  const cardIcons = {
+    // New services
+    'credit-card': '<rect x="2" y="4" width="20" height="16" rx="2" /><path d="M2 10h20" stroke-linecap="round"/><path d="M6 14h12" stroke-linecap="round" opacity="0.5"/>',
+    'smartphone': '<rect x="5" y="2" width="14" height="20" rx="3" /><path d="M12 5v3" stroke-linecap="round"/><path d="M12 19v-3" stroke-linecap="round"/><circle cx="19" cy="10" r="2"/>',
+    'bar-chart-2': '<path d="M3 18v-4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 18V8a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v10" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 18v-8a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v8" stroke-linecap="round" stroke-linejoin="round"/>',
+    'bot': '<rect x="3" y="3" width="18" height="18" rx="3" /><circle cx="9" cy="9" r="1.5" fill="currentColor"/><circle cx="15" cy="9" r="1.5" fill="currentColor"/><path d="M6 17c0-2 2-3 6-3s6 1 6 3" stroke-linecap="round"/><path d="M9 5v-1M15 5v-1M3 9H2M19 9h1M3 15H2M19 15h1" stroke-linecap="round"/>',
+    'shopping-bag': '<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" />',
+    'code-2': '<polyline points="16 18 22 12 16 6" /><polyline points="8 18 2 12 8 6" />',
+    // Existing services
+    'brain': '<path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.734-.988-2.386l-.548-.547z" />',
+    'package': '<path stroke-linecap="round" stroke-linejoin="round" d="m7.5 4.27 9 5.15" /><path stroke-linecap="round" stroke-linejoin="round" d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /><path stroke-linecap="round" stroke-linejoin="round" d="m3.3 7 8.7 5 8.7-5" /><path stroke-linecap="round" stroke-linejoin="round" d="M12 22V12" />',
+    'message-square': '<path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />',
+    'users': '<path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path stroke-linecap="round" stroke-linejoin="round" d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />',
+    'cpu': '<rect x="4" y="4" width="16" height="16" rx="2" /><rect x="9" y="9" width="6" height="6" /><path stroke-linecap="round" stroke-linejoin="round" d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2" />',
+    'code': '<path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />',
+  };
+  document.querySelectorAll('.card[data-service-id] [data-icon]').forEach(el => {
+    const iconName = el.getAttribute('data-icon');
+    if (iconName && cardIcons[iconName]) el.innerHTML = cardIcons[iconName];
+  });
+
+  document.querySelectorAll('[data-action="select"]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const card = e.currentTarget.closest('[data-service-id]');
+      if (card) {
+        window.dispatchEvent(new CustomEvent('service-select', {
+          detail: { serviceId: card.getAttribute('data-service-id'), button: e.currentTarget }
+        }));
+      }
+    });
+  });
+
+  document.querySelectorAll('[data-action="detail"]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const card = e.currentTarget.closest('[data-service-id]');
+      if (card) {
+        window.dispatchEvent(new CustomEvent('service-detail', {
+          detail: { serviceId: card.getAttribute('data-service-id') }
+        }));
+      }
+    });
+  });
+
+  // Make services available globally for modal
+  window.services = services;
+  })();
+</script>
+
+<style>
+  .tab-btn {
+    contain: layout style;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-slide-up,
+    .animate-scale-in,
+    .animate-fade-in {
+      animation: none !important;
+    }
+  }
+</style>

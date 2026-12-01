@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <rect width="400" height="300" fill="#FFFEFc"/>
+  <!-- Card -->
+  <rect x="80" y="60" width="240" height="150" rx="12" fill="#086288"/>
+  <rect x="100" y="80" width="60" height="38" rx="6" fill="#4D8DBA"/>
+  <rect x="100" y="130" width="180" height="12" rx="3" fill="#97D7FF" opacity="0.3"/>
+  <rect x="100" y="150" width="120" height="12" rx="3" fill="#97D7FF" opacity="0.3"/>
+  <rect x="100" y="170" width="80" height="12" rx="3" fill="#97D7FF" opacity="0.3"/>
+  <!-- Chip -->
+  <rect x="260" y="90" width="40" height="25" rx="4" fill="#EFC4A0"/>
+  <rect x="265" y="95" width="30" height="15" rx="2" fill="#086288"/>
+  <!-- Wave lines -->
+  <path d="M100 220 Q150 190 200 220 Q250 250 300 220" stroke="#4D8DBA" stroke-width="3" fill="none" opacity="0.6"/>
+  <path d="M100 240 Q150 210 200 240 Q250 270 300 240" stroke="#97D7FF" stroke-width="2" fill="none" opacity="0.5"/>
+  <!-- QR Code -->
+  <rect x="140" y="230" width="40" height="40" rx="4" fill="#FFFEFc" stroke="#086288" stroke-width="2"/>
+  <rect x="148" y="238" width="8" height="8" fill="#086288"/>
+  <rect x="164" y="238" width="8" height="8" fill="#086288"/>
+  <rect x="148" y="254" width="8" height="8" fill="#086288"/>
+  <rect x="156" y="246" width="16" height="16" fill="#086288"/>
+  <!-- Icons around -->
+  <circle cx="60" cy="120" r="24" fill="#4D8DBA" opacity="0.15"/>
+  <path d="M52 120 L68 120 M60 112 L60 128" stroke="#4D8DBA" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="340" cy="120" r="24" fill="#EFC4A0" opacity="0.15"/>
+  <rect x="332" y="112" width="16" height="16" rx="2" stroke="#EFC4A0" stroke-width="2.5"/>
+  <path d="M336 116 L344 124 M344 116 L336 124" stroke="#EFC4A0" stroke-width="2"/>
+</svg>

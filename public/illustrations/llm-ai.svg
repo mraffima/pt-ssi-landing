@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <rect width="400" height="300" fill="#FFFEFc"/>
+  <!-- Central AI core -->
+  <circle cx="200" cy="150" r="60" fill="#086288" opacity="0.08" stroke="#086288" stroke-width="1"/>
+  <circle cx="200" cy="150" r="40" fill="#086288" opacity="0.15"/>
+  <circle cx="200" cy="150" r="20" fill="#4D8DBA" opacity="0.3"/>
+  <!-- Neural connections -->
+  <g stroke="#4D8DBA" stroke-width="1.5" opacity="0.6">
+    <line x1="200" y1="90" x2="200" y2="110"/>
+    <line x1="200" y1="210" x2="200" y2="230"/>
+    <line x1="90" y1="150" x2="110" y2="150"/>
+    <line x1="290" y1="150" x2="310" y2="150"/>
+    <line x1="130" y1="130" x2="150" y2="150"/>
+    <line x1="250" y1="150" x2="270" y2="130"/>
+    <line x1="130" y1="170" x2="150" y2="150"/>
+    <line x1="250" y1="150" x2="270" y2="170"/>
+  </g>
+  <!-- Neuron nodes -->
+  <g fill="#4D8DBA">
+    <circle cx="200" cy="90" r="8"/>
+    <circle cx="200" cy="210" r="8"/>
+    <circle cx="90" cy="150" r="8"/>
+    <circle cx="310" cy="150" r="8"/>
+    <circle cx="130" cy="130" r="6"/>
+    <circle cx="270" cy="130" r="6"/>
+    <circle cx="130" cy="170" r="6"/>
+    <circle cx="270" cy="170" r="6"/>
+  </g>
+  <!-- Pulse rings -->
+  <circle cx="200" cy="150" r="50" stroke="#97D7FF" stroke-width="2" fill="none" opacity="0.5">
+    <animate attributeName="r" values="40;70" dur="2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.5;0" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="200" cy="150" r="60" stroke="#EFC4A0" stroke-width="1.5" fill="none" opacity="0.4">
+    <animate attributeName="r" values="50;85" dur="3s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.4;0" dur="3s" repeatCount="indefinite"/>
+  </circle>
+  <!-- Use case cards -->
+  <g font-family="system-ui" font-size="10" fill="#086288">
+    <!-- RAG -->
+    <rect x="20" y="40" width="110" height="70" rx="8" fill="#EFC4A0" opacity="0.15" stroke="#EFC4A0" stroke-width="1"/>
+    <text x="75" y="60" text-anchor="middle" font-weight="700" font-size="11">RAG</text>
+    <text x="75" y="74" text-anchor="middle" font-size="9" fill="#5A7A9A">Knowledge</text>
+    <text x="75" y="84" text-anchor="middle" font-size="9" fill="#5A7A9A">Base</text>
+    <path d="M75 95 L75 110" stroke="#4D8DBA" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+    <!-- Chatbot -->
+    <rect x="270" y="40" width="110" height="70" rx="8" fill="#97D7FF" opacity="0.15" stroke="#97D7FF" stroke-width="1"/>
+    <text x="325" y="60" text-anchor="middle" font-weight="700" font-size="11">Chatbot</text>
+    <text x="325" y="74" text-anchor="middle" font-size="9" fill="#5A7A9A">Support</text>
+    <text x="325" y="84" text-anchor="middle" font-size="9" fill="#5A7A9A">80% Auto</text>
+    <path d="M325 95 L325 110" stroke="#4D8DBA" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+    <!-- Document AI -->
+    <rect x="20" y="190" width="110" height="70" rx="8" fill="#4D8DBA" opacity="0.1" stroke="#4D8DBA" stroke-width="1"/>
+    <text x="75" y="210" text-anchor="middle" font-weight="700" font-size="11">Doc AI</text>
+    <text x="75" y="224" text-anchor="middle" font-size="9" fill="#5A7A9A">Ekstrak</text>
+    <text x="75" y="234" text-anchor="middle" font-size="9" fill="#5A7A9A">Invoice/PO</text>
+    <path d="M75 175 L75 160" stroke="#4D8DBA" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+    <!-- Fine-tune -->
+    <rect x="270" y="190" width="110" height="70" rx="8" fill="#086288" opacity="0.1" stroke="#086288" stroke-width="1"/>
+    <text x="325" y="210" text-anchor="middle" font-weight="700" font-size="11">Fine-tune</text>
+    <text x="325" y="224" text-anchor="middle" font-size="9" fill="#5A7A9A">Domain</text>
+    <text x="325" y="234" text-anchor="middle" font-size="9" fill="#5A7A9A">Specific</text>
+    <path d="M325 175 L325 160" stroke="#4D8DBA" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+    <!-- On-prem badge -->
+    <rect x="155" y="260" width="90" height="24" rx="12" fill="#EFC4A0" opacity="0.9"/>
+    <text x="200" y="275" text-anchor="middle" font-weight="600" font-size="10" fill="#086288">On-prem Ready</text>
+  </g>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L6,3 Z" fill="#4D8DBA"/>
+    </marker>
+  </defs>
+</svg>

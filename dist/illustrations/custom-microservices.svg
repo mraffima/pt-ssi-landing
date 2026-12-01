@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <defs>
+    <linearGradient id="msGradient" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6A9C89"/>
+      <stop offset="100%" stop-color="#231F42"/>
+    </linearGradient>
+    <filter id="msGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <!-- Background circle -->
+  <circle cx="100" cy="100" r="90" fill="url(#msGradient)" opacity="0.12"/>
+  <circle cx="100" cy="100" r="85" stroke="url(#msGradient)" stroke-width="2" fill="none" opacity="0.3"/>
+  <!-- Microservices architecture -->
+  <g filter="url(#msGlow)">
+    <!-- API Gateway center -->
+    <rect x="70" y="70" width="60" height="60" rx="10" fill="#6A9C89" opacity="0.9"/>
+    <rect x="80" y="80" width="40" height="40" rx="6" fill="#231F42"/>
+    <path d="M90 100h20M100 90v20" stroke="#00B4A6" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Service nodes -->
+    <g>
+      <!-- Top service -->
+      <rect x="65" y="15" width="70" height="35" rx="8" fill="#231F42" opacity="0.85"/>
+      <path d="M80 25h40M80 35h25" stroke="#00B4A6" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="125" cy="30" r="5" fill="#00B4A6"/>
+      
+      <!-- Right service -->
+      <rect x="150" y="65" width="35" height="70" rx="8" fill="#231F42" opacity="0.85"/>
+      <path d="M160 80h15M160 95h10M160 110h15" stroke="#00B4A6" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="175" cy="125" r="5" fill="#00B4A6"/>
+      
+      <!-- Bottom service -->
+      <rect x="65" y="150" width="70" height="35" rx="8" fill="#231F42" opacity="0.85"/>
+      <path d="M80 165h40M80 175h25" stroke="#00B4A6" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="125" cy="170" r="5" fill="#00B4A6"/>
+      
+      <!-- Left service -->
+      <rect x="15" y="65" width="35" height="70" rx="8" fill="#231F42" opacity="0.85"/>
+      <path d="M25 80h15M25 95h10M25 110h15" stroke="#00B4A6" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="25" cy="125" r="5" fill="#00B4A6"/>
+    </g>
+    <!-- Connection lines -->
+    <g stroke="#6A9C89" stroke-width="2.5" opacity="0.6">
+      <path d="M100 70V50"/>
+      <path d="M130 100H150"/>
+      <path d="M100 130V150"/>
+      <path d="M70 100H50"/>
+    </g>
+    <!-- Data flow arrows -->
+    <g fill="#00B4A6" opacity="0.8">
+      <polygon points="100,55 95,65 105,65"/>
+      <polygon points="145,100 135,95 135,105"/>
+      <polygon points="100,145 95,135 105,135"/>
+      <polygon points="55,100 65,95 65,105"/>
+    </g>
+  </g>
+  <!-- Floating code symbols -->
+  <g fill="#00B4A6" opacity="0.5" font-family="monospace" font-size="10" font-weight="bold">
+    <text x="15" y="20">{ }</text>
+    <text x="170" y="20">&lt;/&gt;</text>
+    <text x="15" y="185">&lt;/&gt;</text>
+    <text x="170" y="185">{ }</text>
+  </g>
+  <!-- Particles -->
+  <g fill="#6A9C89" opacity="0.6">
+    <circle cx="30" cy="30" r="2"/>
+    <circle cx="170" cy="30" r="2"/>
+    <circle cx="30" cy="170" r="2"/>
+    <circle cx="170" cy="170" r="2"/>
+    <circle cx="90" cy="10" r="2.5"/>
+    <circle cx="110" cy="10" r="2"/>
+    <circle cx="10" cy="90" r="2.5"/>
+    <circle cx="10" cy="110" r="2"/>
+    <circle cx="190" cy="90" r="2.5"/>
+    <circle cx="190" cy="110" r="2"/>
+    <circle cx="90" cy="190" r="2"/>
+    <circle cx="110" cy="190" r="2.5"/>
+  </g>
+</svg>

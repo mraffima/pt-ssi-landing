@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <defs>
+    <linearGradient id="iotGradient" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#231F42"/>
+      <stop offset="100%" stop-color="#00B4A6"/>
+    </linearGradient>
+    <filter id="iotGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <!-- Background circle -->
+  <circle cx="100" cy="100" r="90" fill="url(#iotGradient)" opacity="0.12"/>
+  <circle cx="100" cy="100" r="85" stroke="url(#iotGradient)" stroke-width="2" fill="none" opacity="0.3"/>
+  <!-- Factory/IoT visualization -->
+  <g filter="url(#iotGlow)">
+    <!-- Central AI Core -->
+    <circle cx="100" cy="100" r="28" fill="#231F42" opacity="0.9"/>
+    <circle cx="100" cy="100" r="22" fill="none" stroke="#00B4A6" stroke-width="2"/>
+    <circle cx="100" cy="100" r="14" fill="#00B4A6" opacity="0.4"/>
+    <path d="M90 100h20M100 90v20" stroke="white" stroke-width="2" stroke-linecap="round"/>
+    <!-- Pulse rings -->
+    <circle cx="100" cy="100" r="36" fill="none" stroke="#00B4A6" stroke-width="1.5" opacity="0.5"/>
+    <circle cx="100" cy="100" r="44" fill="none" stroke="#00B4A6" stroke-width="1" opacity="0.3"/>
+    <circle cx="100" cy="100" r="52" fill="none" stroke="#00B4A6" stroke-width="0.5" opacity="0.2"/>
+    <!-- Sensor nodes around -->
+    <g fill="#00B4A6" opacity="0.9">
+      <!-- Top sensor -->
+      <g transform="translate(100, 25)">
+        <rect x="-10" y="-10" width="20" height="20" rx="4" fill="#00B4A6"/>
+        <circle cx="0" cy="0" r="5" fill="#231F42"/>
+        <path d="M0 -15v-8M-8 -8v-8M8 -8v-8" stroke="#00B4A6" stroke-width="1.5" opacity="0.7"/>
+      </g>
+      <!-- Top-right sensor -->
+      <g transform="translate(150, 35)">
+        <polygon points="0,-10 10,0 0,10 -10,0" fill="#00B4A6"/>
+        <circle cx="0" cy="0" r="4" fill="#231F42"/>
+      </g>
+      <!-- Right sensor -->
+      <g transform="translate(165, 100)">
+        <rect x="-10" y="-10" width="20" height="20" rx="4" fill="#00B4A6"/>
+        <circle cx="0" cy="0" r="5" fill="#231F42"/>
+        <path d="M10 0h8M2 -8h8M2 8h8" stroke="#00B4A6" stroke-width="1.5" opacity="0.7"/>
+      </g>
+      <!-- Bottom-right sensor -->
+      <g transform="translate(150, 165)">
+        <polygon points="0,-10 10,0 0,10 -10,0" fill="#00B4A6"/>
+        <circle cx="0" cy="0" r="4" fill="#231F42"/>
+      </g>
+      <!-- Bottom sensor -->
+      <g transform="translate(100, 175)">
+        <rect x="-10" y="-10" width="20" height="20" rx="4" fill="#00B4A6"/>
+        <circle cx="0" cy="0" r="5" fill="#231F42"/>
+        <path d="M0 15v8M-8 8v8M8 8v8" stroke="#00B4A6" stroke-width="1.5" opacity="0.7"/>
+      </g>
+      <!-- Bottom-left sensor -->
+      <g transform="translate(50, 165)">
+        <polygon points="0,-10 10,0 0,10 -10,0" fill="#00B4A6"/>
+        <circle cx="0" cy="0" r="4" fill="#231F42"/>
+      </g>
+      <!-- Left sensor -->
+      <g transform="translate(35, 100)">
+        <rect x="-10" y="-10" width="20" height="20" rx="4" fill="#00B4A6"/>
+        <circle cx="0" cy="0" r="5" fill="#231F42"/>
+        <path d="M-10 0h-8M-2 -8h-8M-2 8h-8" stroke="#00B4A6" stroke-width="1.5" opacity="0.7"/>
+      </g>
+      <!-- Top-left sensor -->
+      <g transform="translate(50, 35)">
+        <polygon points="0,-10 10,0 0,10 -10,0" fill="#00B4A6"/>
+        <circle cx="0" cy="0" r="4" fill="#231F42"/>
+      </g>
+    </g>
+    <!-- Data connections from sensors to core -->
+    <g stroke="#00B4A6" stroke-width="1.5" opacity="0.4">
+      <path d="M100 53V40"/>
+      <path d="M100 147V160"/>
+      <path d="M46 100H35"/>
+      <path d="M154 100H165"/>
+      <path d="M65 55Q80 70 90 85"/>
+      <path d="M135 55Q120 70 110 85"/>
+      <path d="M65 145Q80 130 90 115"/>
+      <path d="M135 145Q120 130 110 115"/>
+    </g>
+    <!-- Data particles flowing -->
+    <g fill="#00B4A6" opacity="0.8">
+      <circle cx="100" cy="60" r="2.5"/>
+      <circle cx="100" cy="140" r="2.5"/>
+      <circle cx="60" cy="100" r="2.5"/>
+      <circle cx="140" cy="100" r="2.5"/>
+      <circle cx="75" cy="75" r="2"/>
+      <circle cx="125" cy="75" r="2"/>
+      <circle cx="75" cy="125" r="2"/>
+      <circle cx="125" cy="125" r="2"/>
+    </g>
+  </g>
+</svg>

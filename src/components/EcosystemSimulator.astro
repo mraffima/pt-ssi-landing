@@ -1,0 +1,342 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+
+const steps = [
+  {
+    id: 1,
+    title: 'Pesanan masuk',
+    desc: 'Payment Gateway menerima QRIS dan Virtual Account',
+    icon: 'credit-card',
+    color: 'bg-ssi-ocean',
+    status: 'waiting',
+    log: 'Menunggu pesanan...',
+  },
+  {
+    id: 2,
+    title: 'Stok dicek',
+    desc: 'E-commerce memotong stok dan menyiapkan voucher PPOB',
+    icon: 'package',
+    color: 'bg-ssi-steel',
+    status: 'waiting',
+    log: 'Menunggu pembayaran...',
+  },
+  {
+    id: 3,
+    title: 'AI membaca tren',
+    desc: 'AI Analytics menghitung ulang forecast, LLM AI menyusun ringkasan',
+    icon: 'brain',
+    color: 'bg-ssi-ocean',
+    status: 'waiting',
+    log: 'Menunggu data stok...',
+  },
+  {
+    id: 4,
+    title: 'Approval via WhatsApp',
+    desc: 'Direktur menyetujui dari HP, status tersinkron ke semua sistem',
+    icon: 'message-square',
+    color: 'bg-ssi-steel',
+    status: 'waiting',
+    log: 'Menunggu ringkasan...',
+  },
+];
+---
+<section
+  id="simulator"
+  class={`section bg-ssi-wash ${className}`}
+  aria-labelledby="simulator-title"
+>
+  <div class="container-main">
+    <!-- Header -->
+    <div class="text-center max-w-3xl mx-auto mb-16 animate-on-scroll stagger-1">
+      <span class="badge-primary">Simulasi</span>
+      <h2 id="simulator-title" class="section-title mt-4">
+        Lihat empat modul <span class="text-ssi-steel">bekerja bersama.</span>
+      </h2>
+      <p class="section-subtitle">
+        Dari pesanan masuk sampai approval direktur. Delapan detik, tanpa input manual.
+      </p>
+    </div>
+
+    <!-- Simulator Visualization -->
+    <div class="relative max-w-5xl mx-auto">
+      <!-- Flow Arrows Background -->
+      <div class="hidden lg:block absolute top-1/2 left-0 right-0 -translate-y-1/2 pointer-events-none" aria-hidden="true">
+        <svg class="w-full h-8" viewBox="0 0 1200 80" preserveAspectRatio="none">
+          <defs>
+            <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+              <polygon points="0 0, 10 3.5, 0 7" fill="#4D8DBA" />
+            </marker>
+            <linearGradient id="flowGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#086288" stop-opacity="0.3" />
+              <stop offset="50%" stop-color="#4D8DBA" stop-opacity="0.6" />
+              <stop offset="100%" stop-color="#97D7FF" stop-opacity="0.6" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M60,40 C200,40 300,40 440,40 C580,40 680,40 820,40 C960,40 1060,40 1140,40"
+            stroke="url(#flowGradient)"
+            stroke-width="2"
+            fill="none"
+            stroke-dasharray="10, 10"
+            marker-end="url(#arrowhead)"
+            class="flow-path"
+            style="animation: flowAnim 3s linear infinite;"
+          />
+        </svg>
+        <style>
+          @keyframes flowAnim {
+            to { stroke-dashoffset: -20; }
+          }
+        </style>
+      </div>
+
+      <!-- Steps -->
+      <div class="relative space-y-6 lg:space-y-0 lg:grid lg:grid-cols-4 lg:gap-6" role="list" aria-label="Langkah-langkah simulasi integrasi">
+        {steps.map((step, index) => (
+          <div
+            class="card relative flex flex-col animate-on-scroll p-6"
+            data-step={step.id}
+            style={`--stagger-delay: ${index * 120}ms;`}
+            role="listitem"
+          >
+            <!-- Step Number / Connector -->
+            <div class="absolute -left-6 lg:-left-8 top-1/2 -translate-y-1/2 lg:left-1/2 lg:top-[-40px] lg:-translate-x-1/2 lg:translate-y-0 hidden lg:flex flex-col items-center z-10">
+              <div class={`w-12 h-12 lg:w-14 lg:h-14 rounded-full ${step.color} flex items-center justify-center text-white font-heading font-bold text-xl lg:text-2xl shadow-lg shadow-ssi-indigo/30 relative z-10 transition-all duration-normal group-data-[active=true]:scale-110 group-data-[completed=true]:bg-ssi-steel`}>
+                {step.id}
+              </div>
+              {index < steps.length - 1 && (
+                <div class="w-1 h-16 lg:w-24 lg:h-1 bg-gradient-to-r from-ssi-line to-ssi-steel/50 mt-2 lg:mt-0 lg:ml-2 relative overflow-hidden" aria-hidden="true">
+                </div>
+              )}
+            </div>
+
+            <!-- Mobile Step Indicator -->
+            <div class="lg:hidden flex items-center gap-4 mb-4">
+              <div class={`w-10 h-10 rounded-full ${step.color} flex items-center justify-center text-white font-heading font-bold text-lg flex-shrink-0`}>
+                {step.id}
+              </div>
+              <div class="flex-1 h-1 bg-ssi-line relative overflow-hidden">
+              </div>
+            </div>
+
+            <!-- Icon -->
+            <div class="mb-4">
+              <div class={`w-14 h-14 lg:w-16 lg:h-16 rounded-2xl ${step.color} flex items-center justify-center shadow-lg shadow-ssi-indigo/30 transition-all duration-normal group-data-[active=true]:scale-110 group-data-[active=true]:shadow-xl group-data-[active=true]:shadow-ssi-teal/40 group-data-[completed=true]:bg-ssi-steel`}>
+                <svg class="w-7 h-7 lg:w-8 lg:h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" data-step-icon={step.icon} aria-hidden="true">
+                  <!-- Icon injected via JS -->
+                </svg>
+              </div>
+            </div>
+
+            <!-- Content -->
+            <h3 class="font-heading font-semibold text-lg lg:text-xl text-ssi-ocean mb-2">{step.title}</h3>
+            <p class="text-sm lg:text-base text-ssi-muted mb-4">{step.desc}</p>
+
+            <!-- Status Log -->
+            <div class="mt-auto bg-ssi-ocean/5 rounded-xl p-3 min-h-[50px] font-mono text-xs text-ssi-ocean transition-all duration-normal" data-step-log={step.id}>
+              <span class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-ssi-line transition-colors" data-step-indicator={step.id}></span>
+                <span data-step-text={step.id}>{step.log}</span>
+              </span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Control Panel -->
+    <div class="mt-16 text-center animate-on-scroll stagger-2">
+      <button
+        id="run-simulation"
+        class="btn-primary px-10 py-4 text-lg gap-3"
+        aria-label="Jalankan simulasi integrasi real-time"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span>Jalankan Simulasi Real-Time</span>
+      </button>
+      <button
+        id="reset-simulation"
+        class="btn-secondary ml-4 px-8 py-3 hidden"
+        aria-label="Reset simulasi"
+      >
+        Reset
+      </button>
+      <p id="simulation-status" class="mt-4 text-sm text-ssi-muted" aria-live="polite">Klik tombol di atas untuk memulai simulasi</p>
+    </div>
+
+    <!-- Legend -->
+    <div class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4 animate-on-scroll stagger-3" role="list" aria-label="Keterangan modul">
+      {steps.map(step => (
+        <div class="flex items-center gap-3 p-3 rounded-xl bg-white border border-ssi-line" role="listitem">
+          <div class={`w-8 h-8 rounded-xl ${step.color} flex items-center justify-center flex-shrink-0`}>
+            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" data-legend-icon={step.icon} aria-hidden="true"></svg>
+          </div>
+          <div>
+            <p class="font-medium text-sm text-ssi-ocean">{step.title}</p>
+            <p class="text-xs text-ssi-muted">{step.desc.split(' ').slice(0, 6).join(' ')}...</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+(() => {
+  // Icon mapping
+  const icons = {
+    'credit-card': '<rect x="2" y="4" width="20" height="16" rx="2" /><path d="M2 10h20" stroke-linecap="round"/><path d="M6 14h12" stroke-linecap="round" opacity="0.5"/>',
+    'wifi': '<path stroke-linecap="round" stroke-linejoin="round" d="M5 12.55a11 11 0 0 1 14.08 0" /><path stroke-linecap="round" stroke-linejoin="round" d="M1.42 9a16 16 0 0 1 21.16 0" /><path stroke-linecap="round" stroke-linejoin="round" d="M8.53 16.11a6 6 0 0 1 6.95 0" /><path stroke-linecap="round" stroke-linejoin="round" d="M12 20h.01" />',
+    'package': '<path stroke-linecap="round" stroke-linejoin="round" d="m7.5 4.27 9 5.15" /><path stroke-linecap="round" stroke-linejoin="round" d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /><path stroke-linecap="round" stroke-linejoin="round" d="m3.3 7 8.7 5 8.7-5" /><path stroke-linecap="round" stroke-linejoin="round" d="M12 22V12" />',
+    'brain': '<path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.734-.988-2.386l-.548-.547z" />',
+    'message-square': '<path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />',
+  };
+
+  // Inject icons
+  document.querySelectorAll('[data-step-icon], [data-legend-icon]').forEach(el => {
+    const iconName = el.getAttribute('data-step-icon') || el.getAttribute('data-legend-icon');
+    if (iconName && icons[iconName]) {
+      el.innerHTML = icons[iconName];
+    }
+  });
+
+  // Simulation logic
+  const stepData = [
+    { id: 1, title: 'Pesanan masuk', duration: 1500, log: 'Payment Gateway memverifikasi QRIS dan VA...', nextLog: 'Pembayaran diterima ✓' },
+    { id: 2, title: 'Stok dicek', duration: 2000, log: 'E-commerce memotong stok, memesan voucher PPOB...', nextLog: 'Stok berkurang, voucher siap ✓' },
+    { id: 3, title: 'AI membaca tren', duration: 2500, log: 'AI Analytics menghitung ulang forecast...', nextLog: 'Forecast baru: restock 120 unit ✓' },
+    { id: 4, title: 'Approval via WhatsApp', duration: 2000, log: 'LLM AI menyusun ringkasan untuk direktur...', nextLog: 'Direktur MENYETUJUI dari WhatsApp ✓' },
+  ];
+
+  let simulationRunning = false;
+
+  const runBtn = document.getElementById('run-simulation');
+  const resetBtn = document.getElementById('reset-simulation');
+  const statusEl = document.getElementById('simulation-status');
+
+  function updateStepUI(stepId, state) {
+    const stepEl = document.querySelector(`[data-step="${stepId}"]`);
+    const indicatorEl = document.querySelector(`[data-step-indicator="${stepId}"]`);
+
+    if (stepEl) {
+      stepEl.removeAttribute('data-active');
+      stepEl.removeAttribute('data-completed');
+      if (state === 'active') stepEl.setAttribute('data-active', 'true');
+      if (state === 'completed') stepEl.setAttribute('data-completed', 'true');
+    }
+
+    if (indicatorEl) {
+      indicatorEl.className = 'w-2 h-2 rounded-full transition-colors';
+      if (state === 'active') indicatorEl.classList.add('bg-ssi-steel');
+      if (state === 'completed') indicatorEl.classList.add('bg-ssi-ocean');
+      if (state === 'waiting') indicatorEl.classList.add('bg-ssi-line');
+    }
+  }
+
+  function setLog(stepId, text) {
+    const textEl = document.querySelector(`[data-step-text="${stepId}"]`);
+    if (textEl) textEl.textContent = text;
+  }
+
+  async function runSimulation() {
+    if (simulationRunning) return;
+    simulationRunning = true;
+
+    runBtn.classList.add('hidden');
+    resetBtn.classList.remove('hidden');
+    statusEl.textContent = 'Simulasi berjalan...';
+
+    // Reset all steps
+    stepData.forEach((_, i) => {
+      updateStepUI(i + 1, 'waiting');
+      setLog(i + 1, `Menunggu langkah ${i + 1}...`);
+    });
+
+    for (let i = 0; i < stepData.length; i++) {
+      if (!simulationRunning) break;
+
+      const step = stepData[i];
+
+      // Activate current step
+      updateStepUI(step.id, 'active');
+      setLog(step.id, step.log);
+      statusEl.textContent = `Langkah ${step.id}/4: ${step.title}`;
+
+      // Animate log
+      await new Promise(resolve => setTimeout(resolve, 500));
+
+      // Progress simulation
+      const startTime = Date.now();
+      while (Date.now() - startTime < step.duration) {
+        if (!simulationRunning) break;
+        await new Promise(resolve => setTimeout(resolve, 100));
+      }
+
+      // Complete step
+      updateStepUI(step.id, 'completed');
+      setLog(step.id, step.nextLog);
+
+      // Brief pause before next step
+      await new Promise(resolve => setTimeout(resolve, 300));
+    }
+
+    if (simulationRunning) {
+      statusEl.textContent = '✅ Simulasi selesai! Semua modul terintegrasi dalam 8 detik.';
+      if (window.showToast) {
+        window.showToast('Simulasi integrasi end-to-end berhasil dijalankan!', 'success');
+      }
+    }
+
+    runBtn.classList.remove('hidden');
+    resetBtn.classList.add('hidden');
+    simulationRunning = false;
+  }
+
+  function resetSimulation() {
+    simulationRunning = false;
+    stepData.forEach((_, i) => {
+      updateStepUI(i + 1, 'waiting');
+      setLog(i + 1, `Menunggu langkah ${i}...`);
+    });
+    statusEl.textContent = 'Simulasi direset. Klik tombol untuk memulai lagi.';
+    runBtn.classList.remove('hidden');
+    resetBtn.classList.add('hidden');
+  }
+
+  runBtn.addEventListener('click', runSimulation);
+  resetBtn.addEventListener('click', resetSimulation);
+
+  // Keyboard support
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      if (document.activeElement === runBtn) runSimulation();
+      if (document.activeElement === resetBtn) resetSimulation();
+    }
+    if (e.key === 'Escape') resetSimulation();
+  });
+})();
+</script>
+
+<style>
+  .card[data-step] {
+    contain: layout style;
+  }
+
+  .card[data-step][data-active="true"] {
+    z-index: 10;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card[data-step] *,
+    .flow-path {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>

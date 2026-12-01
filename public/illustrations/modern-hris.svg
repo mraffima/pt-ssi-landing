@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <defs>
+    <linearGradient id="hrisGradient" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00B4A6"/>
+      <stop offset="100%" stop-color="#6A9C89"/>
+    </linearGradient>
+    <filter id="hrisGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <!-- Background circle -->
+  <circle cx="100" cy="100" r="90" fill="url(#hrisGradient)" opacity="0.12"/>
+  <circle cx="100" cy="100" r="85" stroke="url(#hrisGradient)" stroke-width="2" fill="none" opacity="0.3"/>
+  <!-- People/organization structure -->
+  <g filter="url(#hrisGlow)">
+    <!-- Top level - leadership -->
+    <circle cx="100" cy="35" r="20" fill="#00B4A6" opacity="0.9"/>
+    <circle cx="100" cy="35" r="12" fill="#231F42"/>
+    <path d="M90 35h20M100 25v20" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Connections down -->
+    <g stroke="#00B4A6" stroke-width="2.5" opacity="0.6">
+      <path d="M100 55v20"/>
+      <path d="M100 55 Q70 65 60 75"/>
+      <path d="M100 55 Q130 65 140 75"/>
+    </g>
+    <!-- Middle management -->
+    <g>
+      <circle cx="60" cy="85" r="18" fill="#00B4A6" opacity="0.8"/>
+      <circle cx="60" cy="85" r="10" fill="#231F42"/>
+      <circle cx="53" cy="82" r="2" fill="white"/>
+      <circle cx="67" cy="82" r="2" fill="white"/>
+      
+      <circle cx="140" cy="85" r="18" fill="#00B4A6" opacity="0.8"/>
+      <circle cx="140" cy="85" r="10" fill="#231F42"/>
+      <circle cx="133" cy="82" r="2" fill="white"/>
+      <circle cx="147" cy="82" r="2" fill="white"/>
+    </g>
+    <!-- Connections to teams -->
+    <g stroke="#6A9C89" stroke-width="2" opacity="0.5">
+      <path d="M60 103v15"/>
+      <path d="M140 103v15"/>
+      <path d="M60 103 Q30 110 25 125"/>
+      <path d="M60 103 Q90 110 95 125"/>
+      <path d="M140 103 Q170 110 175 125"/>
+      <path d="M140 103 Q110 110 105 125"/>
+    </g>
+    <!-- Team members -->
+    <g fill="#231F42" opacity="0.8">
+      <circle cx="25" cy="135" r="12"/>
+      <circle cx="60" cy="135" r="12"/>
+      <circle cx="95" cy="135" r="12"/>
+      <circle cx="105" cy="135" r="12"/>
+      <circle cx="140" cy="135" r="12"/>
+      <circle cx="175" cy="135" r="12"/>
+    </g>
+    <!-- Small indicators on team members -->
+    <g fill="#00B4A6">
+      <circle cx="25" cy="135" r="4"/>
+      <circle cx="60" cy="135" r="4"/>
+      <circle cx="95" cy="135" r="4"/>
+      <circle cx="105" cy="135" r="4"/>
+      <circle cx="140" cy="135" r="4"/>
+      <circle cx="175" cy="135" r="4"/>
+    </g>
+  </g>
+  <!-- Floating HR icons -->
+  <g fill="#6A9C89" opacity="0.6">
+    <rect x="15" y="15" width="12" height="12" rx="2"/>
+    <rect x="173" y="15" width="12" height="12" rx="2"/>
+    <rect x="15" y="173" width="12" height="12" rx="2"/>
+    <rect x="173" y="173" width="12" height="12" rx="2"/>
+    <circle cx="50" cy="10" r="3"/>
+    <circle cx="150" cy="10" r="3"/>
+    <circle cx="50" cy="190" r="3"/>
+    <circle cx="150" cy="190" r="3"/>
+  </g>
+</svg>

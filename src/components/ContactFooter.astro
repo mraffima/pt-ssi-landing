@@ -1,0 +1,440 @@
+---
+import { services } from '../data/services.ts';
+---
+<section id="contact" class="relative overflow-hidden" aria-labelledby="contact-title" style="background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(25, 125, 139, 0.15) 0%, transparent 70%), radial-gradient(ellipse 60% 40% at 0% 100%, rgba(185, 229, 232, 0.08) 0%, transparent 60%), #0A1D2A;">
+  <!-- Subtle atmospheric pattern -->
+  <div class="absolute inset-0 opacity-5" aria-hidden="true" style="background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.15) 1px, transparent 0); background-size: 40px 40px;"></div>
+
+  <div class="container-main relative z-10 py-18 sm:py-22 lg:py-26 xl:py-30 lg:flex lg:items-start lg:gap-12">
+    <!-- Contact Form Section -->
+    <div class="max-w-3xl mx-auto lg:mx-0 lg:flex-1 mb-16 lg:mb-0">
+      <div class="text-center lg:text-left mb-10 animate-on-scroll stagger-1">
+        <span class="badge mb-4 bg-ssi-teal/20 text-ssi-light-cyan border border-ssi-teal/30">Mulai</span>
+        <h2 id="contact-title" class="section-title text-white">
+          Ceritakan masalahnya. <span class="text-ssi-light-cyan">Kami petakan solusinya.</span>
+        </h2>
+        <p class="section-subtitle text-white/85 mt-4">
+          Isi formulir, pilih modul. Tim arsitek menghubungi Anda dalam 1×24 jam. Sesi pertama gratis.
+        </p>
+      </div>
+
+      <form id="contact-form" class="card rounded-2xl p-6 lg:p-8 space-y-6 animate-on-scroll stagger-2" novalidate>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div>
+            <label for="name" class="label">Nama Lengkap <span class="text-ssi-teal" aria-hidden="true">*</span></label>
+            <input type="text" id="name" name="name" class="input-field" placeholder="Nama lengkap Anda" required aria-required="true" autocomplete="name" />
+          </div>
+          <div>
+            <label for="company" class="label">Nama Perusahaan <span class="text-ssi-teal" aria-hidden="true">*</span></label>
+            <input type="text" id="company" name="company" class="input-field" placeholder="Nama perusahaan/instansi" required aria-required="true" autocomplete="organization" />
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div>
+            <label for="whatsapp" class="label">Nomor WhatsApp <span class="text-ssi-teal" aria-hidden="true">*</span></label>
+            <input type="tel" id="whatsapp" name="whatsapp" class="input-field" placeholder="08xx-xxxx-xxxx" required aria-required="true" autocomplete="tel" pattern="[0-9+\-\s]+" />
+          </div>
+          <div>
+            <label for="email" class="label">Email</label>
+            <input type="email" id="email" name="email" class="input-field" placeholder="email@perusahaan.com" autocomplete="email" />
+          </div>
+        </div>
+
+        <!-- Services Selection -->
+        <fieldset>
+          <legend class="label">Modul Layanan yang Diminati <span class="text-ssi-teal" aria-hidden="true">*</span></legend>
+          <p class="text-sm text-ssi-text-secondary mb-4">Pilih satu atau lebih. Terisi otomatis saat Anda klik "Pilih Modul Ini" di katalog.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="group" aria-label="Pilihan modul layanan">
+            {services.map(svc => (
+              <label class="checkbox-item group relative block cursor-pointer">
+                <input type="checkbox" name="services" value={svc.id} class="sr-only peer" aria-label={svc.title} />
+                <div class="flex items-center gap-3 w-full">
+                  <div class="w-8 h-8 rounded-lg bg-ssi-teal/20 flex items-center justify-center peer-checked:bg-ssi-teal peer-checked:text-white transition-colors">
+                    <svg class="w-4 h-4 text-ssi-teal peer-checked:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" data-service-icon={svc.icon} aria-hidden="true"></svg>
+                  </div>
+                  <span class="text-sm font-medium text-white peer-checked:text-ssi-teal transition-colors">{svc.title}</span>
+                </div>
+                <div class="peer-checked:absolute peer-checked:top-2 peer-checked:right-2 peer-checked:block hidden">
+                  <svg class="w-5 h-5 text-ssi-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                  </svg>
+                </div>
+              </label>
+            ))}
+          </div>
+          <p id="services-error" class="form-error hidden" aria-live="polite"></p>
+        </fieldset>
+
+        <div>
+          <label for="notes" class="label">Catatan Kebutuhan</label>
+          <textarea id="notes" name="notes" rows="4" class="input-field resize-none" placeholder="Jelaskan singkat tantangan bisnis, jumlah user, timeline yang diinginkan, atau pertanyaan khusus..."></textarea>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-4 pt-4 border-t border-ssi-border/50">
+          <button type="submit" class="btn-primary flex-1 justify-center" id="submit-btn">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+            </svg>
+            <span>Kirim ke WhatsApp</span>
+          </button>
+          <button type="button" id="copy-btn" class="btn-secondary flex-1 justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 012-2h2a2 2 0 012 2v1M8 5v15" />
+            </svg>
+            <span>Salin Pesan</span>
+          </button>
+        </div>
+
+        <p class="text-xs text-white/80 text-center">
+          Dengan mengirim formulir ini, Anda menyetujui <a href="/privacy" class="underline hover:text-ssi-light-cyan">Kebijakan Privasi</a> PT SSI.
+        </p>
+      </form>
+
+      <!-- Success Message -->
+      <div id="form-success" class="hidden card rounded-2xl p-8 text-center animate-scale-in border-l-4 border-l-ssi-teal">
+        <div class="w-16 h-16 rounded-full bg-ssi-light-cyan flex items-center justify-center mx-auto mb-4">
+          <svg class="w-8 h-8 text-ssi-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <h3 class="fluid-2xl font-heading font-bold text-white mb-2">Pesan Terkirim!</h3>
+        <p class="text-white/80 mb-6">Tim arsitek kami akan menghubungi Anda via WhatsApp dalam 1×24 jam.</p>
+        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+          <a href="https://wa.me/6281554477178?text=Halo%20PT%20SSI%2C%20saya%20ingin%20konsultasi%20gratis" target="_blank" rel="noopener noreferrer" class="btn-primary flex-1 justify-center">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.472.099-.174.05-.369-.025-.52-.075-.149-.669-1.612-.916-2.207-.247-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.062 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.373.154.568.174.815.118.197-.044.274-.217.274-.55 0-.369-.174-.816-.45-1.047zm2.29-4.807c.173-.297.13-.458-.038-.626-.198-.198-.472-.168-.669.106-.386.528-1.134 1.23-1.955 1.23-.607 0-1.134-.063-1.582-.472-.125-.112-.226-.232-.337-.369-.125-.15-.05-.303.025-.52.099-.298.78-1.758 1.406-2.582.707-.924 1.527-2.076 1.787-2.448.112-.132.24-.232.438-.198.149.024.297.086.472.186.149.098.297.198.446.346.149.149.208.413.074.687-.106.174-.669 2.27-.975 2.717-.298.424-.527.606-.897.725-.372.124-.847.075-1.333-.074z" />
+            </svg>
+            Lanjut ke WhatsApp
+          </a>
+          <button type="button" id="new-submission" class="btn-secondary flex-1 justify-center">Konsultasi Lain</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Info Cards -->
+    <div class="hidden lg:block w-80 flex-shrink-0 animate-on-scroll stagger-3">
+      <div class="space-y-4">
+        <div class="card p-6 bg-ssi-primary/50 border-white/10">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-ssi-teal/20 flex items-center justify-center flex-shrink-0">
+              <svg class="w-6 h-6 text-ssi-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <div>
+              <p class="font-semibold text-white">Email Resmi</p>
+              <p class="text-sm text-white/80 whitespace-nowrap">admin@sugihsadayainternational.com</p>
+            </div>
+          </div>
+        </div>
+        <div class="card p-6 bg-ssi-primary/50 border-white/10">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-ssi-light-cyan flex items-center justify-center flex-shrink-0">
+              <svg class="w-6 h-6 text-ssi-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+            </div>
+            <div>
+              <p class="font-semibold text-white">WhatsApp Business</p>
+              <p class="text-sm text-white/80">+62 815-5447-7178</p>
+            </div>
+          </div>
+        </div>
+        <div class="card p-6 bg-ssi-primary/50 border-white/10">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-ssi-teal/20 flex items-center justify-center flex-shrink-0">
+              <svg class="w-6 h-6 text-ssi-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <div>
+              <p class="font-semibold text-white">Kantor Pusat</p>
+              <p class="text-sm text-white/80">Jakarta & Bandung, Indonesia</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 pt-12 lg:pt-16 mt-16 lg:mt-24" role="contentinfo">
+    <div class="container-main">
+      <div class="grid lg:grid-cols-4 gap-8 lg:gap-12 mb-12">
+        <!-- Company Info -->
+        <div class="lg:col-span-2">
+          <a href="/" class="flex items-center gap-3 mb-6" aria-label="PT Sugih Sadaya International - Beranda">
+            <div class="w-12 h-12 rounded-xl bg-ssi-teal flex items-center justify-center">
+              <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+              </svg>
+            </div>
+            <div>
+              <span class="font-heading font-bold text-xl text-white">PT SSI</span>
+              <span class="block text-xs text-white/80">Sugih Sadaya International</span>
+            </div>
+          </a>
+          <p class="text-white/80 max-w-md mb-8 leading-relaxed">
+            PT Sugih Sadaya International membangun layanan microservice untuk pembayaran, PPOB, AI, dan e-commerce sejak 2013. Berbasis di Jakarta dan Bandung.
+          </p>
+          <div class="flex gap-4">
+            <a href="https://linkedin.com/company/ptsugihsadaya" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-white/80 hover:bg-white/20 hover:text-white transition-colors duration-fast" aria-label="LinkedIn PT SSI">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+              </svg>
+            </a>
+            <a href="https://twitter.com/ptsugihsadaya" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-white/80 hover:bg-white/20 hover:text-white transition-colors duration-fast" aria-label="Twitter PT SSI">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/>
+              </svg>
+            </a>
+            <a href="https://github.com/ptsugihsadaya" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-white/80 hover:bg-white/20 hover:text-white transition-colors duration-fast" aria-label="GitHub PT SSI">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.579v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <nav aria-label="Navigasi cepat">
+          <h4 class="font-semibold text-white mb-4">Navigasi</h4>
+          <ul class="space-y-3" role="list">
+            <li><a href="#features" class="text-white/80 hover:text-ssi-light-cyan transition-colors duration-fast">Kenapa SSI</a></li>
+            <li><a href="#services" class="text-white/80 hover:text-ssi-light-cyan transition-colors duration-fast">Layanan</a></li>
+            <li><a href="#portfolio" class="text-white/80 hover:text-ssi-light-cyan transition-colors duration-fast">Portofolio</a></li>
+            <li><a href="#contact" class="text-white/80 hover:text-ssi-light-cyan transition-colors duration-fast">Konsultasi Gratis</a></li>
+          </ul>
+        </nav>
+
+        <!-- Services List -->
+        <nav aria-label="Daftar layanan">
+          <h4 class="font-semibold text-white mb-4">Modul Layanan</h4>
+          <ul class="space-y-3" role="list">
+            {services.map(svc => (
+              <li><a href="#services" class="text-white/80 hover:text-ssi-light-cyan transition-colors duration-fast">{svc.title}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="flex flex-col lg:flex-row items-center justify-between gap-4 pt-8 border-t border-white/10">
+        <p class="text-white/80 text-sm">
+          © 2026 PT Sugih Sadaya International. Semua hak dilindungi.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-6 text-sm text-white/80">
+          <a href="/privacy" class="hover:text-ssi-light-cyan transition-colors duration-fast">Kebijakan Privasi</a>
+          <a href="/terms" class="hover:text-ssi-light-cyan transition-colors duration-fast">Syarat & Ketentuan</a>
+          <a href="/sla" class="hover:text-ssi-light-cyan transition-colors duration-fast">SLA & Support</a>
+          <span class="px-2 py-1 text-xs font-medium text-ssi-light-cyan bg-white/10 rounded-full">Enterprise Ready</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+</section>
+
+<script is:inline define:vars={{ services }}>
+  (() => {
+  const icons = {
+    'credit-card': '<rect x="2" y="4" width="20" height="16" rx="2" /><path d="M2 10h20" stroke-linecap="round"/><path d="M6 14h12" stroke-linecap="round" opacity="0.5"/>',
+    'smartphone': '<rect x="5" y="2" width="14" height="20" rx="3" /><path d="M12 5v3" stroke-linecap="round"/><path d="M12 19v-3" stroke-linecap="round"/><circle cx="19" cy="10" r="2"/>',
+    'bar-chart-2': '<path d="M3 18v-4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 18V8a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v10" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 18v-8a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v8" stroke-linecap="round" stroke-linejoin="round"/>',
+    'bot': '<rect x="3" y="3" width="18" height="18" rx="3" /><circle cx="9" cy="9" r="1.5" fill="currentColor"/><circle cx="15" cy="9" r="1.5" fill="currentColor"/><path d="M6 17c0-2 2-3 6-3s6 1 6 3" stroke-linecap="round"/><path d="M9 5v-1M15 5v-1" stroke-linecap="round"/>',
+    'shopping-bag': '<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" />',
+    'code-2': '<polyline points="16 18 22 12 16 6" /><polyline points="8 18 2 12 8 6" />',
+  };
+
+  document.querySelectorAll('[data-service-icon]').forEach(el => {
+    const iconName = el.getAttribute('data-service-icon');
+    if (iconName && icons[iconName]) {
+      el.innerHTML = icons[iconName];
+    }
+  });
+
+  // Form handling
+  const form = document.getElementById('contact-form');
+  const successDiv = document.getElementById('form-success');
+  const submitBtn = document.getElementById('submit-btn');
+  const copyBtn = document.getElementById('copy-btn');
+  const newSubmissionBtn = document.getElementById('new-submission');
+  const servicesError = document.getElementById('services-error');
+  if (!form) return;
+
+  function getSelectedServices() {
+    return Array.from(form.querySelectorAll('input[name="services"]:checked')).map(cb => cb.value);
+  }
+
+  function formatWhatsAppMessage(data) {
+    const serviceLabels = Object.fromEntries(services.map(s => [s.id, s.title]));
+
+    const serviceLines = data.services.map(s => `• ${serviceLabels[s] || s}`).join('\n');
+
+    return `Halo PT SSI, saya ingin konsultasi gratis.\n\n` +
+      `Nama: ${data.name}\n` +
+      `Perusahaan: ${data.company}\n` +
+      `WhatsApp: ${data.whatsapp}\n` +
+      `${data.email ? `Email: ${data.email}\n` : ''}` +
+      `Modul Diminati:\n${serviceLines}\n\n` +
+      `Catatan:\n${data.notes || '-'}\n\n` +
+      `Terima kasih.`;
+  }
+
+  function validateForm(formData) {
+    const errors = [];
+
+    if (!formData.name.trim()) errors.push('Nama lengkap wajib diisi');
+    if (!formData.company.trim()) errors.push('Nama perusahaan wajib diisi');
+    if (!formData.whatsapp.trim()) errors.push('Nomor WhatsApp wajib diisi');
+    if (formData.services.length === 0) errors.push('Pilih minimal satu modul layanan');
+
+    return errors;
+  }
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+
+    const formData = new FormData(form);
+    const data = {
+      name: formData.get('name')?.toString() || '',
+      company: formData.get('company')?.toString() || '',
+      whatsapp: formData.get('whatsapp')?.toString() || '',
+      email: formData.get('email')?.toString() || '',
+      services: getSelectedServices(),
+      notes: formData.get('notes')?.toString() || '',
+    };
+
+    const errors = validateForm(data);
+    if (errors.length > 0) {
+      servicesError.textContent = errors.join('. ');
+      servicesError.classList.remove('hidden');
+      if (window.showToast) {
+        window.showToast(errors[0], 'error');
+      }
+      return;
+    }
+
+    servicesError.classList.add('hidden');
+
+    // Disable submit button
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = `
+      <svg class="animate-spin w-5 h-5" fill="none" viewBox="0 0 24 24">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+      </svg>
+      Mengirim...
+    `;
+
+    // Simulate API call
+    await new Promise(resolve => setTimeout(resolve, 1500));
+
+    // Generate WhatsApp message
+    const message = formatWhatsAppMessage(data);
+    const encodedMessage = encodeURIComponent(message);
+    const whatsappUrl = `https://wa.me/6281554477178?text=${encodedMessage}`;
+
+    // Store for WhatsApp button
+    window.lastWhatsAppUrl = whatsappUrl;
+
+    // Show success
+    form.classList.add('hidden');
+    successDiv.classList.remove('hidden');
+
+    if (window.showToast) {
+      window.showToast('Formulir terkirim! Mengarahkan ke WhatsApp...', 'success');
+    }
+  }
+
+  function handleCopy() {
+    const formData = new FormData(form);
+    const data = {
+      name: formData.get('name')?.toString() || '',
+      company: formData.get('company')?.toString() || '',
+      whatsapp: formData.get('whatsapp')?.toString() || '',
+      email: formData.get('email')?.toString() || '',
+      services: getSelectedServices(),
+      notes: formData.get('notes')?.toString() || '',
+    };
+
+    const message = formatWhatsAppMessage(data);
+    navigator.clipboard.writeText(message).then(() => {
+      if (window.showToast) {
+        window.showToast('Pesan disalin ke clipboard!', 'success');
+      }
+      copyBtn.innerHTML = `
+        <svg class="w-5 h-5 text-ssi-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+        </svg>
+        <span>Tersalin!</span>
+      `;
+      setTimeout(() => {
+        copyBtn.innerHTML = `
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 012-2h2a2 2 0 012 2v1M8 5v15" />
+          </svg>
+          <span>Salin Pesan</span>
+        `;
+      }, 2000);
+    }).catch(() => {
+      if (window.showToast) {
+        window.showToast('Gagal menyalin. Coba lagi.', 'error');
+      }
+    });
+  }
+
+  function handleNewSubmission() {
+    form.reset();
+    form.classList.remove('hidden');
+    successDiv.classList.add('hidden');
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = `
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+      </svg>
+      <span>Kirim ke WhatsApp</span>
+    `;
+  }
+
+  form.addEventListener('submit', handleSubmit);
+  copyBtn.addEventListener('click', handleCopy);
+  newSubmissionBtn.addEventListener('click', handleNewSubmission);
+
+  // Real-time validation feedback
+  form.querySelectorAll('input, textarea').forEach(input => {
+    input.addEventListener('blur', () => {
+      if (input.hasAttribute('required') && !input.value.trim()) {
+        input.classList.add('border-red-500', 'focus:ring-red-500/30');
+      } else {
+        input.classList.remove('border-red-500', 'focus:ring-red-500/30');
+      }
+    });
+
+    input.addEventListener('input', () => {
+      if (input.classList.contains('border-red-500') && input.value.trim()) {
+        input.classList.remove('border-red-500', 'focus:ring-red-500/30');
+      }
+    });
+  });
+
+  // Service checkbox change - update error state
+  form.querySelectorAll('input[name="services"]').forEach(cb => {
+    cb.addEventListener('change', () => {
+      if (getSelectedServices().length > 0) {
+        servicesError.classList.add('hidden');
+      }
+    });
+  });
+  })();
+</script>
+
+<style>
+  @media (prefers-reduced-motion: reduce) {
+    .animate-scale-in,
+    .animate-spin {
+      animation: none !important;
+    }
+  }
+</style>

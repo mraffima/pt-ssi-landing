@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <defs>
+    <linearGradient id="aiGradient" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#231F42"/>
+      <stop offset="100%" stop-color="#6A9C89"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <!-- Background circle -->
+  <circle cx="100" cy="100" r="90" fill="url(#aiGradient)" opacity="0.12"/>
+  <circle cx="100" cy="100" r="85" stroke="url(#aiGradient)" stroke-width="2" fill="none" opacity="0.3"/>
+  <!-- Core brain shape -->
+  <g filter="url(#glow)">
+    <path d="M55 90c0-12 8-22 20-22s20 10 20 22c0 10-6 18-15 20-9 2-16 8-16 18 0 7 6 12 14 12 8 0 14-5 14-12 0-10-7-16-16-18-9-2-15-10-15-20zm90 0c0-12 8-22 20-22s20 10 20 22c0 10-6 18-15 20-9 2-16 8-16 18 0 7 6 12 14 12 8 0 14-5 14-12 0-10-7-16-16-18-9-2-15-10-15-20z" fill="#231F42" opacity="0.9"/>
+    <path d="M70 75c-4 0-7 3-7 7s3 7 7 7c4 0 7-3 7-7s-3-7-7-7zm60 0c-4 0-7 3-7 7s3 7 7 7c4 0 7-3 7-7s-3-7-7-7z" fill="#00B4A6"/>
+    <ellipse cx="100" cy="130" rx="35" ry="8" fill="#00B4A6" opacity="0.4"/>
+  </g>
+  <!-- Data points orbiting -->
+  <g fill="#00B4A6" opacity="0.8">
+    <circle cx="25" cy="40" r="4"/>
+    <circle cx="175" cy="35" r="3"/>
+    <circle cx="185" cy="110" r="3.5"/>
+    <circle cx="160" cy="170" r="4"/>
+    <circle cx="40" cy="175" r="3"/>
+    <circle cx="20" cy="100" r="3.5"/>
+    <circle cx="85" cy="15" r="3"/>
+    <circle cx="115" cy="15" r="3.5"/>
+  </g>
+  <!-- Connection lines -->
+  <g stroke="#6A9C89" stroke-width="1.5" opacity="0.4">
+    <path d="M55 90 Q80 60 100 25"/>
+    <path d="M145 90 Q120 60 100 25"/>
+    <path d="M55 130 Q60 160 40 175"/>
+    <path d="M145 130 Q140 160 160 170"/>
+  </g>
+</svg>

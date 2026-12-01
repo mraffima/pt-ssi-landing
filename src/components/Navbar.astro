@@ -1,0 +1,164 @@
+---
+---
+<nav class="fixed top-0 left-0 right-0 z-50 bg-ssi-dark-navy border-b border-ssi-teal/30 shadow-nav" id="navbar" role="navigation" aria-label="Navigasi utama">
+  <div class="container-main">
+    <div class="flex items-center justify-between h-16 lg:h-20">
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-3 shrink-0" aria-label="PT Sugih Sadaya International - Beranda">
+        <div class="w-10 h-10 rounded-xl bg-ssi-teal flex items-center justify-center shadow-lg shadow-ssi-teal/30">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+          </svg>
+        </div>
+        <div class="hidden sm:block">
+          <span class="font-heading font-bold text-xl text-white tracking-tight">PT SSI</span>
+          <span class="block text-xs text-ssi-light-cyan/80 font-body">Sugih Sadaya International</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <div class="hidden lg:flex items-center gap-6">
+        <a href="#features" class="text-sm font-medium text-white hover:text-ssi-light-cyan transition-colors duration-fast">Kenapa SSI</a>
+        <a href="#services" class="text-sm font-medium text-white hover:text-ssi-light-cyan transition-colors duration-fast">Layanan</a>
+        <a href="#contact" class="btn-primary text-sm px-6 py-2.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+          </svg>
+          Konsultasi gratis
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button
+        class="lg:hidden p-2 rounded-lg text-white hover:text-ssi-light-cyan hover:bg-ssi-teal/20 transition-colors duration-fast"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        id="mobile-menu-btn"
+      >
+        <svg class="w-6 h-6" id="menu-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg class="w-6 h-6 hidden" id="close-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <div class="lg:hidden overflow-hidden transition-all duration-normal ease-out-expo max-h-0" id="mobile-menu" role="navigation" aria-label="Menu mobile">
+      <div class="py-6 space-y-3 border-t border-ssi-teal/30">
+        <a href="#features" class="block px-2 py-3 text-base font-medium text-white hover:text-ssi-light-cyan hover:bg-ssi-teal/20 rounded-xl transition-colors duration-fast">Kenapa SSI</a>
+        <a href="#services" class="block px-2 py-3 text-base font-medium text-white hover:text-ssi-light-cyan hover:bg-ssi-teal/20 rounded-xl transition-colors duration-fast">Layanan</a>
+        <a href="#contact" class="btn-primary w-full justify-center mt-2" style="width: 100%;">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+          </svg>
+          Konsultasi gratis
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<script is:inline>
+  (() => {
+  const navbar = document.getElementById('navbar');
+  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const menuIcon = document.getElementById('menu-icon');
+  const closeIcon = document.getElementById('close-icon');
+
+  let ticking = false;
+
+  // Navbar scroll effect
+  function onScroll() {
+    const currentScrollY = window.scrollY;
+
+    if (currentScrollY > 20) {
+      navbar.classList.add('shadow-nav-scrolled');
+      navbar.classList.remove('shadow-nav');
+    } else {
+      navbar.classList.remove('shadow-nav-scrolled');
+      navbar.classList.add('shadow-nav');
+    }
+
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(onScroll);
+      ticking = true;
+    }
+  }, { passive: true });
+
+  // Mobile menu toggle
+  function toggleMobileMenu(open) {
+    if (open) {
+      mobileMenu.classList.remove('max-h-0');
+      mobileMenu.classList.add('max-h-96');
+      menuIcon.classList.add('hidden');
+      closeIcon.classList.remove('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    } else {
+      mobileMenu.classList.add('max-h-0');
+      mobileMenu.classList.remove('max-h-96');
+      menuIcon.classList.remove('hidden');
+      closeIcon.classList.add('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+  }
+
+  mobileMenuBtn.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.contains('max-h-0');
+    toggleMobileMenu(isOpen);
+  });
+
+  // Close mobile menu on link click
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      toggleMobileMenu(false);
+    });
+  });
+
+  // Close mobile menu on escape
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !mobileMenu.classList.contains('max-h-0')) {
+      toggleMobileMenu(false);
+    }
+  });
+
+  // Trap focus in mobile menu when open
+  mobileMenuBtn.addEventListener('keydown', (e) => {
+    if (e.key === 'Tab' && mobileMenuBtn.getAttribute('aria-expanded') === 'true') {
+      const focusableElements = mobileMenu.querySelectorAll('a, button');
+      const firstElement = focusableElements[0];
+      const lastElement = focusableElements[focusableElements.length - 1];
+      
+      if (e.shiftKey && document.activeElement === firstElement) {
+        e.preventDefault();
+        lastElement.focus();
+      } else if (!e.shiftKey && document.activeElement === lastElement) {
+        e.preventDefault();
+        firstElement.focus();
+      }
+    }
+  });
+  })();
+</script>
+
+<style>
+  /* Ensure mobile menu animation works */
+  #mobile-menu {
+    max-height: 0;
+    opacity: 0;
+  }
+
+  #mobile-menu.max-h-96 {
+    max-height: 500px;
+    opacity: 1;
+  }
+</style>

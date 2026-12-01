@@ -1,0 +1,115 @@
+---
+import HeroEcosystem3D from '../components/HeroEcosystem3D.astro';
+---
+<section class="relative min-h-screen flex items-center overflow-hidden bg-ssi-dark-navy" aria-labelledby="hero-title" style="background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(25, 125, 139, 0.15) 0%, transparent 70%), radial-gradient(ellipse 60% 40% at 100% 100%, rgba(185, 229, 232, 0.08) 0%, transparent 60%), #0A1D2A;">
+  <!-- Subtle atmospheric glow -->
+  <div class="absolute inset-0" aria-hidden="true">
+    <div class="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-ssi-teal/10 blur-3xl" style="animation: none;"></div>
+    <div class="absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full bg-ssi-light-cyan/5 blur-3xl" style="animation: none;"></div>
+  </div>
+
+  <div class="container-main relative z-10 pt-24 pb-14 sm:pt-24 sm:pb-18 lg:py-22 xl:py-24">
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+      <!-- Left Content -->
+      <div class="animate-on-scroll stagger-1">
+        <!-- Badge -->
+        <span class="badge mb-6 inline-block bg-ssi-teal/20 text-ssi-light-cyan border border-ssi-teal/30">Sejak 2013 · 100+ proyek enterprise</span>
+
+        <!-- Main Headline -->
+        <h1 id="hero-title" class="fluid-3xl sm:fluid-4xl font-heading font-extrabold text-white leading-[1.08] tracking-tight mb-6 animate-on-scroll stagger-2">
+          Mulai dari satu modul.
+          <br />
+          <span class="text-ssi-light-cyan">Tumbuh tanpa bongkar ulang.</span>
+        </h1>
+
+        <!-- Sub-headline -->
+        <p class="fluid-lg text-white/85 font-body max-w-xl mb-10 animate-on-scroll stagger-3">
+          Layanan pembayaran, PPOB, AI, dan e-commerce yang saling terhubung. Pasang yang Anda butuh sekarang, tambah sisanya nanti.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-col sm:flex-row gap-4 animate-on-scroll stagger-4">
+          <a href="#contact" class="btn-primary text-lg px-8 py-4 whitespace-nowrap">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+            </svg>
+            Konsultasi gratis
+          </a>
+          <a href="#services" class="btn-secondary text-lg px-8 py-4 whitespace-nowrap bg-transparent border-white/40 text-white hover:bg-ssi-light-cyan/20 hover:border-white/60">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            Lihat layanan
+          </a>
+        </div>
+
+        <!-- Trust Indicators -->
+        <div class="mt-10 sm:mt-16 flex flex-wrap items-center gap-8 animate-on-scroll stagger-5" aria-label="Indikator kepercayaan">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-ssi-teal/20 border border-ssi-teal/30 flex items-center justify-center">
+              <svg class="w-5 h-5 text-ssi-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-white font-semibold text-sm">Sejak 2013</p>
+              <p class="text-white/75 text-sm">Legalitas PT resmi</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-ssi-teal/20 border border-ssi-teal/30 flex items-center justify-center">
+              <svg class="w-5 h-5 text-ssi-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-white font-semibold text-sm">Data terenkripsi</p>
+              <p class="text-white/75 text-sm">Standar enterprise</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-ssi-teal/20 border border-ssi-teal/30 flex items-center justify-center">
+              <svg class="w-5 h-5 text-ssi-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-white font-semibold text-sm">API terbuka</p>
+              <p class="text-white/75 text-sm">REST, GraphQL, WebSocket</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: 3D Visualization -->
+      <div class="relative animate-on-scroll stagger-3" aria-hidden="true">
+        <div class="relative w-full max-w-lg lg:max-w-xl mx-auto">
+          <HeroEcosystem3D class="w-full h-full" />
+        </div>
+
+        <!-- Stats -->
+        <div class="mt-6 hidden sm:grid grid-cols-3 gap-3" aria-label="Statistik keunggulan">
+          <div class="rounded-xl p-4 min-w-0 bg-ssi-teal/10 border border-ssi-teal/20">
+            <p class="fluid-2xl font-heading font-extrabold text-white">6</p>
+            <p class="text-sm text-white/75">Modul layanan</p>
+          </div>
+          <div class="rounded-xl p-4 min-w-0 bg-ssi-teal/10 border border-ssi-teal/20">
+            <p class="fluid-2xl font-heading font-extrabold text-white">99,9%</p>
+            <p class="text-sm text-white/75">Uptime SLA</p>
+          </div>
+          <div class="rounded-xl p-4 min-w-0 bg-ssi-teal/10 border border-ssi-teal/20">
+            <p class="fluid-2xl font-heading font-extrabold text-white">&lt;1 dtk</p>
+            <p class="text-sm text-white/75">Respons API</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll Indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2" aria-hidden="true">
+    <svg class="w-6 h-6 text-white/70" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+    </svg>
+  </div>
+</section>

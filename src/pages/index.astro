@@ -1,0 +1,40 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import ValueProps from '../components/ValueProps.astro';
+import ServicesGrid from '../components/ServicesGrid.astro';
+import Portfolio from '../components/Portfolio.astro';
+import { services } from '../data/services.ts';
+
+const serviceSchemas = services.map(svc => ({
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: svc.title,
+  description: svc.shortDesc,
+  provider: {
+    '@type': 'Organization',
+    name: 'PT Sugih Sadaya International',
+    url: 'https://ptsugihsadaya.com'
+  },
+  serviceType: svc.category.replace('-', ' '),
+  areaServed: 'ID',
+  offers: {
+    '@type': 'Offer',
+    name: svc.title,
+    description: svc.longDesc,
+    availability: 'https://schema.org/InStock',
+    category: svc.category
+  }
+}));
+---
+<Layout 
+  title="PT Sugih Sadaya International | Modular Enterprise Solutions" 
+  description="PT Sugih Sadaya International (PT SSI) membangun layanan microservice untuk pembayaran, PPOB, AI, dan e-commerce sejak 2013. Konsultasi gratis, mulai dari satu modul."
+  schema={serviceSchemas}
+>
+  <Hero />
+  <ValueProps />
+  <ServicesGrid />
+  <Portfolio />
+  <!-- ContactFooter is included in Layout -->
+</Layout>
